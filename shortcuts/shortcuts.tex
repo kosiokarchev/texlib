@@ -1,0 +1,96 @@
+\newcommand{\newoperator}[3][\operatorname]{%
+	\newcommand{#2}[1][]{\myopbraces{#1{#3}\ifblank{##1}{}{_{##1}}}}%
+}
+
+
+\NewEnviron{eq}{\begin{equation}\begin{split}\BODY\end{split}\end{equation}}
+\newcommand{\qiq}{\ensuremath{\quad\implies\quad}}
+
+\makeatletter
+\DeclareRobustCommand{\smartdot}{\@ifnextchar .{}{.\@\xspace}}
+\makeatother
+
+\newcommand{\cf}{cf\smartdot}
+\newcommand{\eg}{e.g\smartdot}
+\newcommand{\ie}{i.e\smartdot}
+\newcommand{\etc}{etc\smartdot}
+\newcommand{\vs}{{\textit vs.}\@\xspace}
+\newcommand{\naive}{na\"{i}ve\xspace}
+\newcommand{\naivete}{na\"{i}vet\'{e}\xspace}
+\newcommand{\inprep}{in prep\smartdot}
+
+\newcommand{\latin}[1]{\textit{#1}\xspace}
+\newcommand{\adhoc}{\latin{ad hoc}}
+\WithSuffix\newcommand\adhoc*{\latin{ad-hoc}}
+\newcommand{\defacto}{\latin{de facto}}
+\WithSuffix\newcommand\defacto*{\latin{de-facto}}
+\newcommand{\apriori}{\latin{a priori}}
+\WithSuffix\newcommand\apriori*{\latin{a-priori}}
+\newcommand{\aposteriori}{\latin{a posteriori}}
+\WithSuffix\newcommand\aposteriori*{\latin{a-posteriori}}
+\newcommand{\postfactum}{\latin{post factum}}
+\WithSuffix\newcommand\postfactum*{\latin{post-factum}}
+
+
+% MATHEMATICS
+\newcommand{\mathi}{\textrm{i}}
+\newoperator{\sinc}{sinc}
+\newcommand{\transpose}{\top}
+\newcommand{\identity}{\mathds{1}}
+
+\shortcut{\solidangle}{\Omega}
+
+\newmathcommand{\reals}{\mathbb{R}}
+\newmathcommand{\units}[1]{\qty[#1]}
+
+\NewExpandableDocumentCommand{\set}{o o m}{\ensuremath{\qty{#3}\IfNoValueF{#1}{_{#1}}\IfNoValueF{#2}{^{#2}}}}
+\NewExpandableDocumentCommand{\setdef}{o o m m }{\set[#1][#2]{#3 :\ #4}}
+\NewExpandableDocumentCommand{\tuple}{o o m}{\ensuremath{\qty[#3]\IfNoValueF{#1}{_{#1}}\IfNoValueF{#2}{^{#2}}}}
+
+\DeclareDocumentCommand{\vartotuple}{O{i} o o m}{
+	\tuple{\varcomp{#4}_{#1}}_{\IfValueTF{#2}{#2}{#1}}\IfValueT{#3}{^{#3}}
+}
+\DeclareDocumentCommand{\vartoset}{O{i} o o m}{
+    \set{\varcomp{#4}_{#1}}_{\IfValueTF{#2}{#2}{#1}}\IfValueT{#3}{^{#3}}
+}
+
+\newoperator{\diag}{diag}
+\newoperator{\flatten}{flatten}
+\newcommand{\concat}{\mathbin{\Vert}}
+
+
+% STATISTICS
+\newcommand{\given}{\,\middle|\,}
+\WithSuffix\newcommand\given*{\,|\,}
+\newcommand{\Expectation}[1][]{\opbraces{\mathds{E}\ifblank{#1}{}{_{#1}}}}
+
+\newoperator{\corr}{corr}
+\newoperator{\argmin}{argmin}
+\newoperator{\argmax}{argmax}
+
+\newoperator{\Prob}{P}
+\newoperator{\prob}{p}
+\newoperator{\cumulative}{F}
+\newoperator{\empprob}{\hat{p}}
+
+\shortcut{\DeltaDist}{\delta}
+\shortcut{\Uniform}{\mathcal{U}}
+\shortcut{\Poisson}{\operatorname{Pois}}
+\shortcut{\Binomial}{\operatorname{Binom}}
+\shortcut{\Normal}{\mathcal{N}}
+\newoperator{\HalfNormal}{HalfNormal}
+\newoperator{\Cauchy}{Cauchy}
+\newoperator{\HalfCauchy}{HalfCauchy}
+\newoperator{\HC}{HC}
+\newoperator{\Exponential}{Expon}
+\shortcut{\GammaDist}{\gamma}
+\shortcut{\InvGammaDist}{\gamma^{-1}}
+\newoperator{\LKJ}{LKJ}
+
+% NN
+\newoperator{\nnmlp}{MLP}
+\newoperator{\nnlinear}{Linear}
+\newoperator{\nnrelu}{ReLU}
+\newoperator{\lpop}{LeakyPOP}
+
+\shortcut{\sigmoid}{\operatorname{\sigma}}

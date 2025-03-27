@@ -1,0 +1,237 @@
+\shortcut{\nsn}{N_{\textrm{SN}}}
+\shortcut{\nobs}{N_{\dosmash{\textrm{obs}}}}
+\shortcut{\nobssn}{\snindex{N_{\dosmash{\textrm{obs}}}}}
+
+\shortcut{\deltat}{\Delta\phase}
+\shortcut{\deltatsn}{\snindex{\deltat}}
+
+\newcommand{\snindexlabel}{\ensuremath{s}\xspace}
+\newcommand{\snindex}[2][\snindexlabel]{#2^{#1}}
+\newcommand{\obsindexlabel}{\ensuremath{i}\xspace}
+\newcommand{\obsindex}{\snindex[\obsindexlabel]}
+\newcommand{\snobsindexlabel}{\snindexlabel, \obsindexlabel}
+\newcommand{\snobsindex}{\snindex[\snobsindexlabel]}
+
+\newcommand{\lparamssn}{\snindex{\lparams}}
+    \shortcut{\lparamsobs}{\hat{\lparams}}
+    \newcommand{\lparamsobssn}{\snindex{\lparamsobs}}
+\newcommand{\iglparamssn}{\igindex[\smash{\igindexlabel}]{\lparamssn}}
+
+\newcommand{\datasn}{\snindex{\data}}
+\newcommand{\datasnobs}{\varcomp{\snobsindex{\data}}}
+\newcommand{\obsmeta}{\metadata_{\smash{\textrm{obs}}}}
+\newcommand{\snmeta}{\metadata_{\smash{\textrm{\SN}}}}
+\newcommand{\metadataobs}{\obsindex{\obsmeta}}
+\newcommand{\metadatasn}{\snindex{\snmeta}}
+\newcommand{\metadatasnobs}{\snobsindex{\obsmeta}}
+
+\newcommand{\phasesnobs}{\snobsindex{\phase}}
+\newcommand{\bandsnobs}{\snobsindex{\band}}
+\newcommand{\ZPsnobs}{\snobsindex{\ZP}}
+\newcommand{\gainsnobs}{\snobsindex{\gain}}
+\newcommand{\srcratesnobs}{\snobsindex{\srcrate}}
+\newcommand{\bgratesnobs}{\snobsindex{\bgrate}}
+\shortcut{\fluxcalsnobs}{\snobsindex{\fluxcal}}
+\shortcut{\fluxcalerrsnobs}{\snobsindex{\fluxcalerr}}
+
+\shortcut{\bhmcovar}{\variable{x}}
+    \newcommand{\bhmcovarsn}{\snindex{\bhmcovar}}
+    \shortcut{\bhmcovarobs}{\hat{\bhmcovar}}
+    \newcommand{\bhmcovarobssn}{\snindex{\bhmcovarobs}}
+
+\shortcut{\trippcorr}{\variable{\alpha}}
+\shortcut{\trippcovar}{\hat{\bhmcovar}}
+\shortcut{\trippresid}{\epsilon}
+\newcommand{\trippresidsn}{\snindex{\trippresid}}
+
+\shortcut{\Msn}{\snindex{M}}
+\shortcut{\mobs}{\widehat{m}}
+\shortcut{\mobssn}{\snindex{\dosmash{\mobs}\vphantom{m}}}
+\shortcut{\msn}{\snindex{m}}
+\newcommand{\zsn}{\snindex{\z}}
+\shortcut{\zobs}{\hat{\z}}
+\newcommand{\zobssn}{\snindex{\zobs}}
+\newcommand{\zcsn}{\snindex{\zc}}
+\shortcut{\zcobs}{\widehat{\zc}}
+\newcommand{\zcobssn}{\snindex{\zcobs}}
+\shortcut{\vpecobs}{\widehat{\vpec}}
+\newcommand{\distmodsn}{\snindex{\distmod}}
+\shortcut{\distmodobs}{\hat{\distmod}}
+\newcommand{\distmodobssn}{\snindex{\distmodobs}}
+
+\newcommand{\spectralfluxsn}{\snindex{\spectralflux}}
+
+\shortcut{\Mo}{M_0}
+\shortcut{\sigmares}{\sigma_{\smash{0}}}
+\newcommand{\varres}{\sigmares^2}
+\shortcut{\sigmaz}{\sigma_{\z}}
+\newcommand{\varz}{\sigmaz^2}
+
+% SALT
+\newcommand{\saltf}{\spectralflux}
+\shortcut{\npca}{N_{\textrm{PCA}}}
+\newmathcommand{\pcaindexlabel}{i}
+\newcommand{\pcaindex}[2][]{#2_{\ifblank{#1}{\smash{\pcaindexlabel}}{#1}}}
+\newcommand{\saltfcomp}[1][]{\pcaindex[#1]{\saltf}}
+\shortcut{\saltgenx}{x}
+    \newcommand{\saltxcomp}[1][]{\pcaindex[#1]{\saltgenx}}
+    \newcommand{\saltxcompsn}[1][\pcaindexlabel]{\snindex{\saltxcomp[\smash{#1}]}}
+\newcommand{\saltx}{\saltxcomp[1]}
+    \newcommand{\saltxsn}{\snindex{\saltx}}
+    \shortcut{\saltxobs}{\hat{\saltgenx}_{\smash{1}}}
+    \newcommand{\saltxobssn}{\snindex{\saltxobs}}
+\newoperator{\saltcl}{CL}
+\shortcut{\saltc}{c}
+    \newcommand{\saltcsn}{\snindex{\saltc}}
+    \shortcut{\saltcobs}{\hat{\saltc}}
+    \newcommand{\saltcobssn}{\snindex{\saltcobs}}
+\shortcut{\saltcint}{c_{\textrm{int}}}
+    \newcommand{\saltcintsn}{\snindex{\saltcint}}
+\shortcut{\saltalpha}{\alpha}
+\shortcut{\saltalphac}{\alpha_{\saltc}}
+\shortcut{\saltbeta}{\beta}
+
+% BAHAMAS
+\newcommand{\bhmpriorsaltalpha}{\ensuremath{\Uniform(\num{0}, \num{1})}}
+\newcommand{\bhmpriorsaltbeta}{\ensuremath{\Uniform(\num{0}, \num{4})}}
+\newcommand{\bhmpriormeanMo}{\ensuremath{\Normal(\num{-19.3}, \num{2}^2)}}
+\newcommand{\bhmpriorvarres}{\ensuremath{\InvGammaDist(\num{0.003}, \num{0.003})}}
+\newcommand{\bhmpriormeansaltx}{\ensuremath{\Normal(\num{0}, \num{10}^2)}}
+\newcommand{\bhmpriorstdsaltx}{\ensuremath{\log \Uniform(\num{e-5}, \num{e2})}}
+\newcommand{\bhmpriormeansaltc}{\ensuremath{\Normal(\num{0}, \num{1}^2)}}
+\newcommand{\bhmpriorstdsaltc}{\ensuremath{\log \Uniform(\num{e-5}, \num{e2})}}
+\newcommand{\bhmpriorvarz}{\ensuremath{\InvGammaDist(\num{0.0003}, \num{0.0003})}}
+
+\shortcut{\estzcsn}{\widehat{\snindex[\smash{\snindexlabel}]{\z_{\smash{\mathrm{c}}}}}}
+\newmathcommand{\bhmpostzcsn}{\Normal(\estzcsn, \qty(1+\estzcsn)^2\varz)}
+
+\newcommand{\Mosn}{\snindex{\Mo}}
+\shortcut{\meanMo}{\bar{M}_0}
+\newmathcommand{\priorMosn}{\Normal(\meanMo, \varres)}
+\shortcut{\meansaltx}{\bar{\saltgenx}_1}
+\shortcut{\stdsaltx}{R_{\smash{\saltx}}}
+\newmathcommand{\priorsaltxsn}{\Normal(\meansaltx, \stdsaltx^2)}
+\shortcut{\meansaltc}{\bar{\saltc}}
+\shortcut{\stdsaltc}{R_{\smash{\saltc}}}
+\newmathcommand{\priorsaltcsn}{\Normal(\meansaltc, \stdsaltc^2)}
+
+\shortcut{\bhmobs}{\variable{y}}
+\shortcut{\bhmobssn}{\snindex{\bhmobs}}
+\shortcut{\datacovar}{\hat{\varmatrix{\Sigma}}}
+\shortcut{\datacovarsn}{\snindex{\datacovar}}
+
+% BAYESN
+\newmathcommand{\priorbsnsigmadeltaM}{\HalfCauchy(0.1)}
+\newmathcommand{\priormeanRv}{\Uniform(1.2, 5)}
+\newmathcommand{\priorsigmaRv}{\HalfNormal(2^2)}
+\newmathcommand{\priorbsntau}{\HalfCauchy(1)}
+
+\shortcut{\bsndeltaM}{\var{M}}
+\newcommand{\bsndeltaMsn}{\snindex{\bsndeltaM}}
+\shortcut{\bsnmeandeltaM}{\mu_{\deltaM}}
+\newcommand{\bsnsigmadeltaM}{\sigmares}
+\newmathcommand{\priorbsndeltaM}{\Normal(0, \bsnsigmadeltaM^2)}
+
+\shortcut{\bsne}{\variable{e}}
+\newcommand{\bsnesn}{\snindex{\bsne}}
+
+\shortcut{\bsnsigmae}{\variable{\sigma}_{\bsne}}
+\shortcut{\bsnRe}{\varmatrix{R}_{\bsne}}
+\shortcut{\bsnSigmae}{\varmatrix{\Sigma}_{\bsne}}
+\newmathcommand{\priorbsne}{\Normal(\variable{0}, \bsnSigmae)}
+
+\shortcut{\bsntheta}{\theta_{\smash{1}}}
+\shortcut{\bsnthetasn}{\snindex{\bsntheta}}
+\newmathcommand{\priorbsntheta}{\Normal(0, 1^2)}
+
+\newcommand{\splinend}[3][2]{\ensuremath{\opbraces{\operatorname{Spline#1d}}(#2 ;\, #3)}}
+\shortcut{\ngrid}{N_{\textrm{grid}}}
+\newcommand{\gridindexlabel}{\textrm{g}\xspace}
+\newcommand{\gridindex}[1]{#1_{\gridindexlabel}}
+
+\shortcut{\bsngridphase}{\gridindex{\variable{\phase}}}
+\shortcut{\bsngridwave}{\gridindex{\variable{\wave}}}
+\newsubmathcommand{\bsnW}{}{W}
+\newsubmathcommand{\bsngridW}{1}{\variable{\bsnW}}
+
+\newcommand{\bsnE}{\trippresid}
+\newcommand{\bsnEsn}{\snindex{\bsnE}}
+
+% DUST
+\shortcut{\Rv}{R_{\passband{V}}}
+\newcommand{\Rvsn}{\snindex{\Rv}}
+\shortcut{\meanRv}{\mu_{R}}
+\shortcut{\sigmaRv}{\sigma_{R}}
+\newmathcommand{\priorRv}{\Normal(\meanRv, \sigmaRv^2)}
+\newmathcommand{\domainRv}{\interval[open right]{\num{1.2}}{\infty}}
+
+\newcommand{\Edust}[2]{\ensuremath{E_{\passband{#1}-\passband{#2}}}}
+\newcommand{\Adust}[1]{\ensuremath{A_{\passband{#1}}}}
+\shortcut{\Av}{A_{\passband{V}}}
+\newcommand{\Avsn}{\snindex{\Av}}
+\shortcut{\bsntau}{\tau}
+\newmathcommand{\priorAv}{\Exponential(\flatfrac{1}{\tau})}
+
+\newcommand{\MWVsub}{\passband{V}, \textrm{MW}}
+\newcommand{\smashedMWVsub}[1]{\begingroup%
+    \let\oldMWVsub\MWVsub%
+    \renewcommand{\MWVsub}{\smash{\oldMWVsub}}%
+    #1%
+\endgroup}
+\shortcut{\MWRv}{R_{\MWVsub}}
+\shortcut{\MWAv}{A_{\MWVsub}}
+\newcommand{\MWAvsn}{\snindex{\MWAv}}
+\shortcut{\MWAvobs}{\hat{A}_{\MWVsub}}
+\newcommand{\MWAvobssn}{\snindex{\MWAvobs}}
+
+\shortcut{\Fitzpatrick}{\operatorname{F99}}
+
+% RATE
+\DeclareSIUnit{\snrateunit}{\cubic\cosmoh\seventy \per\cubic\mega\parsec \per\year}
+\shortcut{\snrate}{R}
+\shortcut{\snratenull}{R_0}
+\shortcut{\snrateexp}{\beta}
+\shortcut{\snrateexphigh}{\gamma}
+\shortcut{\snratezbreak}{\z_{\textrm{break}}}
+\shortcut{\surveyduration}{T}
+\newcommand{\surveyarea}{\solidangle}
+
+% HOST
+\shortcut{\ngal}{N_{\textrm{gal}}}
+
+\newcommand{\hostindexlabel}{\ensuremath{h}\xspace}
+\newcommand{\hostindex}[2][\hostindexlabel]{#2^{#1}}
+\newcommand{\popindexlabel}{\ensuremath{p}\xspace}
+\newcommand{\popindex}[2][\popindexlabel]{#2^{#1}}
+
+\newcommand{\datagal}{\hostindex{\data}}
+\newcommand{\datapop}{\popindex{\data}}
+
+\newcommand{\zgal}{\hostindex{\z}}
+\newcommand{\zcgal}{\hostindex{\zc}}
+\newcommand{\tagegal}{\hostindex{\tage}}
+
+\shortcut{\hparams}{\variable{g}}
+    \newcommand{\hparamssn}{\snindex{\hparams}}
+    \newcommand{\hparamsgal}{\hostindex{\hparams}}
+\shortcut{\hparamsobs}{\hat{\hparams}}
+    \newcommand{\hparamsobssn}{\snindex{\hparamsobs}}
+    \newcommand{\hparamsobsgal}{\hostindex{\hparamsobs}}
+\shortcut{\Mhost}{M_{*}}
+    \newcommand{\Mhostsn}{\snindex{\Mhost}}
+    \newcommand{\Mhostgal}{\hostindex{\Mhost}}
+\shortcut{\Mstep}{\Delta\M}
+
+\newcommand{\Msplit}{\Mhost^{\mathrm{split}}}
+\shortcut{\Msplitindicator}{\varcomp{\trippcovar_{\smash{\Mhost}}}}
+
+% NN
+\newoperator[\nncomp]{\SNEmbed}{SNEmbed}
+\newoperator[\nncomp]{\SNHead}{SNHead}
+\newoperator[\nncomp]{\AuxHead}{AuxHead}
+
+\newcommand{\nndatasn}{\snindex{\nndata}}
+\shortcut{\nnembsn}{\snindex{\nnvar{f}}}
+\newcommand{\nnlparamssn}{\snindex{\nnlparams}}
+\newcommand{\nnmetasn}{\snindex{\nnmeta}}
+\shortcut{\nncosmoparams}{\nnvar{C}}

@@ -1,0 +1,31 @@
+\usepackage{pdftexcmds}
+
+\makeatletter
+% Expand #1 once before comparing it to #2
+\newcommand*{\strcmp}[2]{%
+	\expandafter\pdf@strcmp\expandafter{#1}{#2}%
+}
+\makeatother
+
+% https://tex.stackexchange.com/a/23491/205294
+\newcommand{\rnum}[1]{\romannumeral#1\relax}
+\newcommand{\Rnum}[1]{\uppercase\expandafter{\romannumeral#1\relax}}
+
+\newcommand{\dcancel}[2][0pt]{\tikz{\node[inner sep={#1}] (a) {#2}; \draw (a.south west)--(a.north east);}}
+
+\newsavebox\commabox
+\sbox{\commabox}{,}
+\newlength\commalength
+\newcommand{\commasup}{%
+	\setlength\commalength{\wd\commabox}%
+	,\kern-\commalength\textsuperscript}
+
+
+\newcommand{\eosspace}{\spacefactor\sfcode`.\relax\xspace}
+\newcommand{\magicperiod}[1]{\rlap{.}#1\eosspace}
+
+\makeatletter
+% https://tex.stackexchange.com/a/86717
+% takes 2 arguments: #1<- cite-key, #2<- link-text
+\newcommand*{\hypercite}[1]{\hyper@link{cite}{cite.#1}}
+\makeatother

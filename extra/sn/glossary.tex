@@ -1,0 +1,120 @@
+\edef\aenoxspace{\ae}
+\appto{\ae}{\xspace}
+\newcommand{\Ianoxspace}{\Rnum{1}a}
+\newcommand{\Ia}{\Ianoxspace\xspace}
+
+% noxspace is needed if you'll use a macro inside a siunitx unit....
+\newcommand{\SN}{SN\xspace}
+\newcommand{\SNae}{SN\aenoxspace\xspace}
+\newcommand{\SNIa}{SN~\Ianoxspace\xspace}
+\newcommand{\SNaeIa}{SN\aenoxspace~\Ianoxspace\xspace}
+
+\newabbreviation[shortplural={\SNae}, longplural={supernov\ae}]{sn}{\SN}{supernova}
+\newabbreviation[shortplural={\SNaeIa}, longplural={type~\Ia supernov\ae}]{snia}{\SNIa}{type~\Ia supernova}
+\newabbreviation[shortplural={CC \SNae}, longplural={core-collapse supernov\ae}]{ccsn}{CC \SN}{core-collapse supernova}
+\newabbreviation[shortplural={SL\SNae}, longplural={superluminous supernov\ae}]{slsn}{SL\SN}{superluminous supernova}
+
+\newabbreviation{sd}{SD}{single-degenerate}
+\newabbreviation{dd}{DD}{double-degenerate}
+\newabbreviation{dtd}{DTD}{delay-time distribution}
+\newabbreviation{dlr}{DLR}{directional light radius}
+
+
+%SURVEYS
+\newcommand{\Pantheon}{Pantheon\xspace}
+\newcommand{\PantheonPlus}{Pantheon+\xspace}
+\newabbreviation{cfa}{CfA}{Harvard-Smithsonian Center for Astrophysics}
+\newabbreviation{bsnip}{B\SN{}\Rnum{1}P}{Berkeley \SNIa Program}
+\newabbreviation[category=wordacro]{loss}{Loss}{{\scshape L}ick {\scshape O}bservatory {\scshape s}upernova {\scshape s}earch}
+\newabbreviation[category=wordacro]{essence}{Essence}{{\scshape E}quation of {\scshape s}tate: {\scshape s}up{\scshape e}r{\scshape n}ov\ae trace {\scshape c}osmic {\scshape e}xpansion}
+\newabbreviation{snls}{SNLS}{SuperNova Legacy Survey}
+\newabbreviation{csp}{CSP}{Carnegie Supernova Project}
+\newcommand{\Foundation}{Foundation\xspace}
+\newcommand{\SweetSpot}{SweetSpot\xspace}
+\newsavebox{\dehvilssavebox}
+\newabbreviation[category=wordacro]{dehvils}{Deh\textsubscript{0}\!vils}{{\scshape D}ark {\scshape e}nergy, \Ho, and peculiar {\scshape v}elocities using {\scshape i}nfrared {\scshape l}ight from {\scshape s}upernov\ae}
+
+\newabbreviation[category=wordacro]{raisin}{Raisin}{\SNIa in the \acrshort{ir}}
+\newabbreviation{jla}{JLA}{joint light-curve analysis}
+
+% MODELS
+\newignoredglossary{snmodel}
+\setabbreviationstyle[snmodel]{short-long}
+\setabbreviationstyle[wordsnmodel]{short-sc-long}
+
+\newcommand{\snmodelling}[1]{\acrshort*{#1}\xspace}
+\newcommand{\newsnmodel}[3][]{\newcommand#2{\snmodelling{#3}}}
+
+
+\newabbreviation[category=snmodel, type=snmodel]{mlcs}{MLCS}{Multicolor Light-Curve Shape}
+    \newsnmodel{\MLCS}{mlcs}
+\newabbreviation[category=wordsnmodel, type=snmodel]{salt}{salt}{{\scshape s}pectral {\scshape a}daptive {\scshape l}ight-curve {\scshape t}emplate}
+    \newsnmodel{\SALT}{salt}
+\newabbreviation[category=wordsnmodel, type=snmodel]{snemo}{snemo}{{\scshape s}uper{\scshape n}ova {\scshape em}pirical {\scshape m}odels}
+    \newsnmodel{\SNEMO}{snemo}
+    \newcommand{\hyperSNEMO}{\hypercite{Sanders_2018}{\SNEMO}\xspace}
+\newabbreviation[category=wordsnmodel, type=snmodel]{sugar}{sugar}{{\scshape su}pernova {\scshape g}enerator {\scshape a}nd {\scshape r}econstructor}
+    \newsnmodel{\SUGAR}{sugar}
+    \newcommand{\hyperSUGAR}{\hypercite{Leget_2020}{\SUGAR}\xspace}
+\defineverb{\SNooPy}{SN(oo)Py}
+\newcommand{\suPAErnova}{{\scshape suPAErnova}\xspace}
+\newabbreviation[category=wordsnmodel, type=ignore, type=snmodel]{Bahamas}{Bahamas}{{\scshape Ba}yesian {\scshape h}ier{\scshape a}rchical {\scshape m}odeling for the {\scshape a}nalysis of {\scshape s}upernova cosmology}
+    \newsnmodel{\BAHAMAS}{Bahamas}
+
+\newcommand{\BayeSN}{BayeSN\xspace}
+    \newcommand{\hyperBayeSN}{\hypercite{Mandel_2022}{\BayeSN}\xspace}
+\newcommand{\SimpleBayeSN}{Simple-\BayeSN}
+    \newcommand{\hyperSimpleBayeSN}{\hypercite{Mandel_2017}{\SimpleBayeSN}\xspace}
+\newabbreviation[category=wordsnmodel, type=snmodel]{bird-snack}{bird-snack}{{\scshape B}ayesian {\scshape i}nference of dust law $R_V$ {\scshape d}istributions using {\scshape sn}~\Ia{} {\scshape a}pparent {\scshape c}olours at pea{\scshape k}}
+    \newsnmodel{\BIRDSNACK}{bird-snack}
+    \newcommand{\hyperBIRDSNACK}{\hypercite{Ward_2023}{\BIRDSNACK}\xspace}
+\newabbreviation[category=wordsnmodel, type=snmodel]{unity}{unity}{{\scshape u}nified {\scshape n}onlinear {\scshape i}nference for {\scshape t}ype-\Ia cosmolog{\scshape y}}
+    \newsnmodel{\UNITY}{unity}
+    \newcommand{\hyperUNITY}{\hypercite{Rubin_2023}{\UNITY}\xspace}
+\newcommand{\Steve}{Steve\xspace}
+    \newcommand{\hyperSteve}{\hypercite{Hinton_2019}{\Steve}\xspace}
+\newabbreviation[category=wordsnmodel, type=snmodel]{abyss}{abyss+}{{\scshape a}pplication of {\scshape B}a{\scshape y}esian graphs to \SNIa data analy{\scshape s}i{\scshape s} and compre{\scshape ss}ion}
+    \newsnmodel{\ABYSS}{abyss}
+\newabbreviation[category=wordsnmodel, type=snmodel]{beams}{beams}{{\scshape B}ayesian {\scshape e}stimation {\scshape a}pplied to {\scshape m}ultiple {\scshape s}pecies}
+    \newsnmodel{\BEAMS}{beams}
+    \newcommand{\hyperBEAMS}{\hypercite{Kunz_2007}{\BEAMS}\xspace}
+\newcommand{\zBEAMS}{$\z$\BEAMS}
+    \newcommand{\hyperzBEAMS}{\hypercite{zBEAMS}{\zBEAMS}\xspace}
+\newabbreviation[category=snmodel, type=snmodel]{bbc}{BBC}{\BEAMS with bias correction}
+    \newsnmodel{\BBC}{bbc}
+    \newcommand{\hyperBBC}{\hypercite{BBC}{\BBC}\xspace}
+
+\newcommand{\PhotozSNthesis}{Photo-\z{}\SN{}thesis\xspace}
+    \newcommand{\hyperPhotozSNthesis}{\hypercite{Qu_2023a}{\PhotozSNthesis}\xspace}
+
+
+\defineverb{\SNANA}{SNANA}
+\defineverb{\sncosmo}{sncosmo}
+\defineverb{\skysurvey}{skysurvey}
+\defineverb{\slicsim}{slicsim}
+\newabbreviation[type=software]{slicsim}{SLiCsim}{{\scshape s}upernova {\scshape li}ght-{\scshape c}urve {\scshape s}imulator}
+
+\newabbreviation{spcc}{SPCC}{supernova photometric classification challenge}
+\newabbreviation[category=wordacro]{plasticc}{plasticc}{{\scshape p}hotometric \acrshort*{lsst} {\scshape as}tronomical {\scshape ti}me-series {\scshape c}lassification {\scshape c}hallenge}
+    \newsnmodel{\plasticc}{plasticc}
+    \newcommand{\hyperplasticc}{\hypercite{Kessler_2019}{\plasticc}\xspace}
+\newabbreviation[category=wordacro]{elasticc}{elasticc}{{\scshape e}xtended \acrshort*{lsst} {\scshape as}tronomical {\scshape ti}me-series {\scshape c}lassification {\scshape c}hallenge}
+    \newsnmodel{\elasticc}{elasticc}
+
+\defineverb{\avocado}{avocado}
+    \newcommand{\hyperavocado}{\hypercite{Boone_2019}{\avocado}\xspace}
+\newabbreviation[category=wordsnmodel,type=snmodel]{staccato}{staccato}{{\scshape s}yn{\scshape th}etically {\scshape a}ugmented light-{\scshape c}urve {\scshape c}lassific{\scshape at}i{\scshape o}n}
+    \newsnmodel{\staccato}{staccato}
+    \newcommand{\hyperstaccato}{\hypercite{Revsbech_2018}{\staccato}\xspace}
+\newcommand{\SuperNNova}{SuperNNova\xspace}
+\newcommand{\SupeRAENN}{SuperNNova\xspace}
+\newabbreviation[category=wordsnmodel,type=snmodel]{scone}{scone}{{\scshape s}upernova {\scshape c}lassification with a {\scshape co}nvolutional {\scshape ne}ural {\scshape ne}twork}
+    \newsnmodel{\SCONE}{scone}
+
+\defineverb{\Prospector}{Prospector}
+\newcommand{\Prospectora}{\Prospector{\Hyphdash*}α\xspace}
+\newcommand{\Prospectorb}{\Prospector{\Hyphdash*}β\xspace}
+
+\defineverb{\Speculator}{Speculator}
+\newcommand{\Speculatora}{\Speculator{\Hyphdash*}α\xspace}
+    \newcommand{\hyperSpeculator}{\hypercite{Alsing_2020}{\Speculator}\xspace}

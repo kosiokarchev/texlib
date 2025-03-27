@@ -1,0 +1,41 @@
+\makeatletter
+% https://tex.stackexchange.com/a/449965
+\newcommand {\crefcustom}[2]{\csname cref@#1@format\endcsname{#2}{}{}}
+\newcommand {\Crefcustom}[2]{\csname Cref@#1@format\endcsname{#2}{}{}}
+
+% https://tex.stackexchange.com/a/346255
+\newcommand{\dummylabel}[3][equation]{\protected@edef\cref@currentlabel{[#1][0][0]#3}\label[#1]{#2}}
+\newcommand{\crefext}{\cref*}
+
+\makeatother
+
+
+\newcommand{\SIDEreal}{S\Rnum{1}DE-real}
+\newcommand{\SICRET}{S\Rnum{1}CRET}
+\newcommand{\SimSIMS}{SimS\Rnum{1}MS}
+\newcommand{\STARNRE}{STAR NRE}
+\newcommand{\RESSET}{RESSET\xspace}
+\newcommand{\CIGARS}{CIGaRS\xspace}
+\defcitealias{Karchev-ptcosmo}{AADcosmo}
+\defcitealias{Karchev-sicret}{\SICRET}
+\defcitealias{Karchev-sidereal}{\SIDEreal}
+\defcitealias{Karchev-simsims}{\SimSIMS}
+\defcitealias{Karchev-starnre}{\STARNRE}
+
+
+\AfterEndPreamble{
+	\dummylabel[figure]{ext:Bishop_2006:fig:mode-seeking}{10.2}
+
+	\dummylabel[subsection]{ext:EuCAPT_2021:sec:vi}{11.3.2}
+	\dummylabel[subsection]{ext:EuCAPT_2021:sec:sbi}{11.3.3}
+
+    \dummylabel[subsection]{ext:Karchev-vigp:sec:pmvn}{4.2}
+
+	\dummylabel[section]{ext:Karchev-sicret:sec:tmnre}{3}
+	\dummylabel[subsection]{ext:Karchev-sicret:sec:validation}{3.4}
+	\dummylabel[figure]{ext:Karchev-sicret:fig:nn-arch}{2}
+	\dummylabel[figure]{ext:Karchev-sicret:fig:freqcal}{3}
+	\dummylabel[figure]{ext:Karchev-sicret:fig:bias}{4}
+
+    \dummylabel[appendix]{ext:Karchev-starnre:sec:cancel}{A}
+}

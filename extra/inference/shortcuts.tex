@@ -1,0 +1,157 @@
+\shortcut{\aparams}{\variable{\psi}}
+\shortcut{\iparams}{\variable{\theta}}
+\shortcut{\nparams}{\variable{\nu}}
+\shortcut{\gparams}{\variable{\gamma}}
+\shortcut{\lparams}{\variable{\lambda}}
+
+\shortcut{\data}{\variable{d}}
+\newcommand{\targetlabel}{\mathrm{o}}
+\newcommand{\target}[2][\targetlabel]{#2_{#1}}
+\newcommand{\tdata}[1][\targetlabel]{\target{\data}}
+\shortcut{\dataset}{\variable{D}}
+\newcommand{\tdataset}[1][\targetlabel]{\target{\dataset}}
+\shortcut{\metadata}{\variable{a}}
+
+
+\newcommand{\fidindex}[1]{#1_{\mathrm{fid}}}
+\newcommand{\fidiparams}{\fidindex{\iparams}}
+\newcommand{\fidgparams}{\fidindex{\gparams}}
+
+\shortcut{\nobj}{N_{\mathrm{obj}}}
+\newmathcommand{\objindexlabel}{i}
+\newcommand{\objindex}[2][\objindexlabel]{#2^{#1}}
+\newcommand{\objdata}{\objindex{\data}}
+\newmathcommand{\objlparams}{\smash{\objindex{\lparams}}\vphantom{\objdata}}
+\newcommand{\objmetadata}{\objindex{\metadata}}
+
+\newcommand{\objdataset}[1][\objindexlabel]{\ensuremath{\set{\objindex[#1]{\data}}}\xspace}
+\newcommand{\tobjdataset}[1][\objindexlabel]{\ensuremath{\set{\dosmash{\objindex[#1]{\tdata}}\vphantom{\objindex[#1]{\data}}}}\xspace}
+
+
+% selection
+\shortcut{\ntot}{N_{\textrm{tot}}}
+\shortcut{\nsel}{N_{\textrm{sel}}}
+\shortcut{\exptot}{\expval{\ntot}}
+
+\newcommand{\seloidx}{\objindexlabel}
+\newmathcommand{\selmidx}{j}
+
+\shortcut{\selind}{S}
+\newcommand{\seloind}[1][\seloidx]{\ensuremath{\mathfrak{s}\ifblank{#1}{}{^{#1}}}\xspace}
+\newcommand{\selmind}[1][\selmidx]{\ensuremath{\mathfrak{m}\ifblank{#1}{}{^{#1}}}\xspace}
+
+\newcommand{\seloobjind}{\objindex[\seloidx]{\selind}}
+\newcommand{\selmobjind}{\objindex[\selmidx]{\selind}}
+\newcommand{\selodata}{\objindex[\seloidx]{\data}}
+\newcommand{\selmdata}{\objindex[\selmidx]{\data}}
+\newmathcommand{\selolparams}{\dosmash{\objindex[\seloidx]{\lparams}}\vphantom{\selodata}}
+\newcommand{\selmlparams}{\dosmash{\objindex[\selmidx]{\lparams}}\vphantom{\selmdata}}
+
+
+\newmathcommand{\odataset}{\set{\selodata}}
+\newmathcommand{\mdataset}{\set{\selmdata}}
+\newmathcommand{\oindset}{\set{\seloind}}
+\newmathcommand{\mindset}{\set{\selmind}}
+
+
+\newmathcommand{\igindexlabel}{g}
+\newcommand{\igindex}[2][\igindexlabel]{#2_{#1}}
+\newcommand{\igiparams}{\igindex{\iparams}}
+
+\shortcut{\iggparams}{\dosmash{\igindex{\gparams}}\vphantom{\gparams}}
+\shortcut{\iglparams}{\dosmash{\igindex{\lparams}}\vphantom{\lparams}}
+\shortcut{\igobjlparams}{\dosmash{\objindex{\igindex{\lparams}}}\vphantom{\objlparams}}
+
+\NewDocumentCommand{\prior}{O{\iparams}}{\ensuremath{\prob(#1)}\xspace}
+\NewDocumentCommand{\evidence}{G{\data}}{\ensuremath{\prob(#1)}\xspace}
+\NewDocumentCommand{\joint}{O{\iparams} G{\data}}{\ensuremath{\prob({#1},{#2})}\xspace}
+\NewDocumentCommand{\posterior}{O{\iparams} G{\data}}{\ensuremath{\prob({#1} \given {#2})}\xspace}
+\NewDocumentCommand{\likelihood}{O{\iparams} G{\data}}{\ensuremath{\prob({#2} \given {#1})}\xspace}
+
+\newoperator[]{\pgrad}{\grad}
+
+\NewDocumentCommand{\likefn}{O{\iparams} G{\tdata}}{\ensuremath{\opbraces{L_{#2}}(#1)}\xspace}
+\NewDocumentCommand{\thescore}{O{\iparams} G{\data}}{\ensuremath{\pgrad[#1]\ln\likelihood[#1]{#2}}\xspace}
+
+\newoperator{\estprob}{q}
+\NewDocumentCommand{\estpost}{O{\iparams} G{\data}}{\ensuremath{\estprob(#1 \given #2)}\xspace}
+\NewDocumentCommand{\estlike}{O{\iparams} G{\data}}{\ensuremath{\estprob(#2 \given #1)}\xspace}
+
+\newcustomabbreviation[first={Kullback--Leibler (KL) divergence}]{kl}{KL divergence}{Kullback--Leibler divergence}
+\newcommand{\KL}[3][\,\Vert\,]{\ensuremath{\opbraces{\operatorname{KL}}[#2 #1 #3]}\xspace}
+\newcustomabbreviation[first={Jensen--Shannon (JS) divergence}]{js}{JS divergence}{Jensen--Shannon divergence}
+\newmathcommand{\JS}[2]{\opbraces{\operatorname{JS}}[#1,#2]}
+\newmathcommand{\ELBO}[2]{\ELBO*[#1 \,\Vert\, #2]}
+\WithSuffix\newcommand\ELBO*{\opbraces{\operatorname{ELBO}}}
+
+% NRE
+\shortcut{\Loss}{\mathcal{L}}
+\shortcut{\nnparams}{\variable{\Phi}}
+
+\newoperator{\nreratio}{r}
+\shortcut{\nreapprox}{\hat{\nreratio}}
+
+\newcommand{\nncomp}[1]{\ifmmode\mathtt{#1}\else\texttt{#1}\fi}
+\newoperator[\nncomp]{\Summariser}{Summariser}
+\newoperator[\nncomp]{\ParamHead}{ParamHead}
+\newoperator[\nncomp]{\SummaryHead}{SummaryHead}
+\newoperator[\nncomp]{\RatioEstimator}{RatioEstimator}
+
+
+\newcommand{\nnvar}[1]{\pmb{\mathtt{#1}}}
+\shortcut{\nndata}{\nnvar{d}}
+\shortcut{\nnmeta}{\nnvar{a}}
+\shortcut{\nngparams}{\nnvar{\gamma}_{\igindexlabel}}
+\shortcut{\nnlparams}{\nnvar{\lambda}_{\igindexlabel}}
+\shortcut{\nnsummary}{\nnvar{S}}
+\newcommand{\nnlsummary}{\nnsummary_{\iglparams}}
+
+% QQ
+
+\newabbreviation{pdf}{PDF}{probability density function}
+\newabbreviation{cdf}{CDF}{cumulative distribution function}
+\newcustomabbreviation[first={probability--probability (P--P) plot}]{ppplot}{P--P plot}{probability--probability plot}
+
+\newcommand{\bcumulative}{\cumulative[\mathrm{B}]}
+\newcommand{\fcumulative}{\cumulative[\mathrm{f}]}
+
+\newcommand{\testlabel}{\mathrm{t}}
+\newcommand{\test}[2][\testlabel]{#2_{#1}}
+\newcommand{\testdata}{\test{\data}}
+\newcommand{\testiparams}{\test{\iparams}}
+\newmathcommand{\testjoint}{\altjoint[\testiparams]{\testdata}}
+
+\shortcut{\region}{\Gamma}
+\shortcut{\confregion}{C}
+
+\shortcut{\cred}{\gamma}
+\newcommand{\altcred}{\cred^{*}}
+\newcommand{\credfn}[1][\estprob]{\cred_{#1}}
+\newcommand{\invcredfn}[1][\estprob]{\credfn[#1]^{-1}}
+
+\shortcut{\conf}{\digamma}
+\newcommand{\fixediparams}{\test[*]{\iparams}}
+\shortcut{\reqcred}{\hat{\cred}}
+%\shortcut{\fullreqquantile}{\opbraces{\reqquantile}(\iparamsnull, \altquantile)}
+
+% Model selection
+\shortcut{\Model}{\mathcal{M}}
+\shortcut{\aModel}{M}
+\shortcut{\nmods}{N_{\mathrm{mod}}}
+\newmathcommand{\modidxlabel}{m}
+\newcommand{\modidx}[2][\modidxlabel]{#2_{#1}}
+\newcommand{\mModel}[1][\modidxlabel]{\modidx[#1]{\aModel}}
+\newcommand{\maparams}[1][\modidxlabel]{\modidx[#1]{\aparams}}
+
+\newoperator{\Refinedness}{Refinedness}
+\newoperator{\Reliability}{Reliability}
+
+
+
+\newabbreviation{dag}{DAG}{directed acyclic graph}
+\newabbreviation{hl}{HL}{highest-likelihood}
+\newabbreviation{hpd}{HPD}{highest posterior density}
+\newabbreviation{drp}{DRP}{distance to random point}
+
+\newabbreviation{imnn}{IMNN}{information-maximising neural network}
+\newabbreviation{vmim}{VMIM}{variational mutual-information maximisation}

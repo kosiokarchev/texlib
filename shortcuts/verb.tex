@@ -1,0 +1,47 @@
+\NewDocumentCommand{\defineverb}{m m}{
+	\newcommand{#1}{\UseVerb{\string#1}\xspace}
+	\DefineShortVerb{\|}\SaveVerb{\string#1}|#2|\UndefineShortVerb{\|}
+}
+
+\newignoredglossary{software}
+\setabbreviationstyle[package]{short-sc-long}
+
+\defineverb{\cuda}{CUDA}
+
+\defineverb{\BUGS}{BUGS}
+\newabbreviation[type=software, category=package]{bugs}{bugs}{{\scshape B}ayesian inference {\scshape u}sing {\scshape G}ibbs {\scshape s}ampling}
+
+\defineverb{\stan}{Stan}
+\defineverb{\turingjl}{Turing.jl}
+
+\defineverb{\python}{Python}
+\defineverb{\numpy}{NumPy}
+\defineverb{\scipy}{SciPy}
+\defineverb{\astropy}{Astropy}
+\defineverb{\tensorflow}{TensorFlow}
+\defineverb{\jax}{JAX}
+\defineverb{\pytorch}{PyTorch}
+\defineverb{\pyro}{Pyro}
+    \newcommand{\hyperpyro}{\hypercite{pyro}{\pyro}\xspace}
+\defineverb{\numpyro}{NumPyro}
+\defineverb{\pymc}{PyMC}
+
+\defineverb{\ptlightning}{PyTorch Lightning}
+\defineverb{\torchdiffeq}{torchdiffeq}
+
+\defineverb{\emcee}{emcee}
+    \newcommand{\hyperemcee}{\hypercite{emcee}{\emcee}\xspace}
+\defineverb{\dynesty}{dynesty}
+    \newcommand{\hyperdynesty}{\hypercite{dynesty}{\dynesty}\xspace}
+\defineverb{\torchns}{torchns}
+
+\defineverb{\mpmath}{mpmath}
+\defineverb{\jaxcosmo}{jax-cosmo}
+
+\defineverb{\clipppy}{clipppy}
+\newabbreviation[type=software, category=package]{clipppy}{Clipppy}{{\scshape c}onvenience {\scshape l}ayer for {\scshape i}nference and {\scshape p}robabilistic {\scshape p}rogramming in \python}
+\defineverb{\phytorch}{phytorch}
+\newglossaryentry{phytorch}{type=software, name=φυtorch, description=Spark-up your physics}
+\defineverb{\ptcosmo}{phytorch.cosmology}
+
+\defineverb{\swyft}{Swyft}

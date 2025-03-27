@@ -1,0 +1,8 @@
+% SMASHING
+\newcommand{\lastsmashed}{}
+\newcommand{\dosmash}[1]{\global\def\lastsmashed{#1}\smash{#1}}
+\newcommand{\phantomunderbrace}[2]{
+	\ensuremath{\dosmash{\underbrace{#1}_{#2}}\vphantom{#1}}
+}
+\newcommand{\unsmashhere}{\vphantom{\lastsmashed}}
+\NewDocumentCommand{\smashedint}{O{\int} G{} G{}}{\dosmash{#1_{#2}^{#3}}\vphantom{#1}}

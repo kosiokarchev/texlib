@@ -1,0 +1,163 @@
+\usepackage{dowith}
+
+% path physics
+\DeclareDocumentCommand\myfbraces{ s t\big t\Big t\bigg t\Bigg m m m m }
+{ % Function braces with automatic and manual sizing
+	#8%
+	\IfBooleanTF{#1}
+	{\argopen#6\smash{#9}\argclose#7\vphantom{#9}}
+	{
+		\IfBooleanTF{#2}{\argopen*\bigl#6#9\argclose*\bigr#7}{
+			\IfBooleanTF{#3}{\argopen*\Bigl#6#9\argclose*\Bigr#7}{
+				\IfBooleanTF{#4}{\argopen*\biggl#6#9\argclose*\biggr#7}{
+					\IfBooleanTF{#5}
+					{\argopen*\Biggl#6#9\argclose*\Biggr#7}
+					{\argopen#6#9\argclose#7}
+				}
+			}
+		}
+	}
+}
+
+\DeclareDocumentCommand\myopbraces{ m g o d() }{%
+	\IfNoValueTF{#2}{%
+		\IfNoValueTF{#3}{%
+			\IfNoValueTF{#4}%
+			{#1}%
+			{\myfbraces{\lparen}{\rparen}{#1}{#4}}%
+		}%
+		{%
+			\myfbraces{\lbrack}{\rbrack}{#1}{#3}%
+			\IfNoValueTF{#4}{}{(#4)}%
+		}%
+	}%
+	{
+		\myfbraces{\lbrace}{\rbrace}{#1}{#2}%
+		\IfNoValueTF{#3}{}{[#3]}%
+		\IfNoValueTF{#4}{}{(#4)}%
+	}%
+}
+
+% MACRONAME
+\begingroup\lccode`\|=`\\
+\lowercase{\endgroup\def\removebs#1{\if#1|\else#1\fi}}
+\newcommand{\macroname}[1]{\expandafter\removebs\string#1}
+
+
+% NEWCOMMAND-s
+\NewDocumentCommand{\newmathcommand}{m O{0} m}{\newcommand{#1}[#2]{\ensuremath{#3}\xspace}}
+\NewDocumentCommand{\renewmathcommand}{m O{0} m}{\renewcommand{#1}[#2]{\ensuremath{#3}\xspace}}
+
+\newcommand{\newsubmathcommand}[3]{\newcommand{#1}[1][#2]{\ensuremath{\myopbraces{#3\ifblank{##1}{}{_{##1}}}}}}
+
+
+% EXTENSIVE STUFF
+\makeatletter
+
+\def\@upgreekone #1{\csdef{#1}{\csuse{up#1}}}
+\newcommand{\upgreek}[1]{{%
+	\forcsvlist\@upgreekone{alpha, beta, gamma, Gamma, delta, Delta, epsilon, varepsilon, zeta, eta, theta, vartheta, Theta, iota, kappa, lambda, Lambda, mu, nu, xi, Xi, pi, Pi, rho, varrho, sigma, Sigma, tau, upsilon, Upsilon, phi, varphi, Phi, chi, psi, Psi, omega, Omega}%
+	#1
+}}
+
+\newcommand{\clearextraction}{
+	\providecommand{\extractedmain}{} \renewcommand{\extractedmain}{}
+	\providecommand{\extractedsub}{} \renewcommand{\extractedsub}{}
+	\providecommand{\extractedsuper}{} \renewcommand{\extractedsuper}{}
+}
+\clearextraction
+
+\newcommand{\splitargs}[4]{%
+	\def#3{#1}%
+	\def#4{#2}%
+}
+\NewDocumentCommand{\extractsubsuper}{> {\SplitArgument{1}{_}} u{\relax}}{%
+	% DO NOT REMOVE NEW LINES NEEDED FOR MATH MODE
+	\splitargs#1{\gfirst}{\gsecond}%
+	%
+	\expandafter\SplitArgument\expandafter1\expandafter^\expandafter{\gfirst}%
+	\expandafter\splitargs\ProcessedArgument\first\second%
+	%
+	\expandafter\SplitArgument\expandafter1\expandafter^\expandafter{\gsecond}%
+	\expandafter\splitargs\ProcessedArgument\third\fourth%
+	%
+	\edef\extractedmain{\expandonce{\first}}%
+	\def\extractedsub{}%
+	\def\extractedsuper{}%
+	\expandafter\IfNoValueTF\expandafter{\second}{%
+		\expandafter\IfNoValueF\expandafter{\third}{%
+			\edef\extractedsub{\expandonce{\third}}%
+			\expandafter\IfNoValueF\expandafter{\fourth}{%
+				\edef\extractedsuper{\expandonce{\fourth}}%
+			}%
+		}%
+	}{\global\edef\extractedsuper{\expandonce{\second}}}%
+}
+
+\NewDocumentCommand{\baseextensive}{o m E{_^}{{}{}}}{%
+	\ifiscs{#2}{\expandafter\extractsubsuper\romannumeral-`0#2\relax}{\extractsubsuper#2\relax}%
+	\def\thesub{\extractedsub#3}%
+	\ifcsempty{extractedsub}{\ifstrempty{#3}{\def\thesub{}}{}}{}%
+	\def\thesuper{\extractedsuper#4}%
+	\ifcsempty{extractedsuper}{\ifstrempty{#4}{\def\thesuper{}}{}}{}%
+	\expanded{%
+	    \ifmmode\unexpanded{\myopbraces}\else\unexpanded{\ensuremath}\fi%
+	    \unexpanded{{%
+	        \noexpand{\IfNoValueTF{#1}{\extractedmain}{#1{\extractedmain}}}%
+    		\ifcsempty{thesub}{}{_{\thesub}}%
+    		\ifcsempty{thesuper}{}{^{\thesuper}}
+	    }}%
+	    \ifmmode\else\unexpanded{\xspace}\fi%
+	}%
+}
+%\NewDocumentCommand{\baseextensive}{o m}{%
+%	\ensuremath{\opbraces{\IfNoValueTF{#1}{#2}{#1{#2}}}}
+%}
+
+\newcommand{\variabling}[1]{\bm{\mathrm{\upgreek{#1}}}}
+\newcommand{\variable}{\baseextensive[\variabling]}
+
+\newcommand{\starredbe}[3]{%
+	\expandafter\NewDocumentCommand\csname\macroname{#1}@handler\endcsname{s m}{%
+		\IfBooleanTF{##1}{}{\dosmash}{#2{##2}} \vphantom{##2}
+	}
+	\providecommand{#1}{}%
+	\renewcommand{#1}{\@ifstar{\csuse{\macroname{#1}@@}}{\csuse{\macroname{#1}@}}}%
+	\csdef{\macroname{#1}@}{\baseextensive[\csuse{\macroname{#1}@handler}]}%
+	\csdef{\macroname{#1}@@}{\baseextensive[\csuse{\macroname{#1}@handler}*]}%
+}
+
+\newcommand{\vectoring}[1]{\mathmbox{\vec{#1}}}
+\starredbe{\vector}{\vectoring}
+
+\newcommand{\vectmatrixing}[1]{\mathmbox{\uuline{#1}}}
+\starredbe{\vectmatrix}{\vectmatrixing}
+
+\newcommand{\varmatrix}{\variable}
+
+\newcommand{\comp}[1]{{\renewcommand{\vectoring}[1]{##1}#1}}
+\newcommand{\varcomp}[1]{{\renewcommand{\variabling}[1]{##1}#1}}
+
+\newmathcommand{\vectdet}[1]{\abs{#1}}
+\newmathcommand{\vardet}[1]{\abs{#1}}
+
+
+% SHORTCUTS
+\NewDocumentCommand{\shortcut}{s m m}{%
+%	\def #2{\ensuremath{#3}}
+	\def #2{\protecting{\IfBooleanTF{#1}{#3}{\baseextensive{#3}}}}%
+}
+
+\newcommand{\starredshortcut}[2]{
+	\NewDocumentCommand{#1}{m m o o}{
+		\providecommand{##1}{}
+		\renewcommand{##1}{\@ifstar{\csuse{\macroname{##1}@star}}{\csuse{\macroname{##1}@nostar}}}
+		\csdef{\macroname{##1}@nostar}{\protecting{#2{##2}}}
+		\csdef{\macroname{##1}@star}{\protecting{#2*{##2}}}
+	}
+}
+
+\starredshortcut{\vectorshortcut}{\vector}
+\starredshortcut{\vectmatrixshortcut}{\vectmatrix}
+
+\makeatother

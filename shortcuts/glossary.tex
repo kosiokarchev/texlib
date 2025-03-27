@@ -1,0 +1,97 @@
+\usepackage[abbreviations,symbols]{glossaries-extra}
+\glsdisablehyper
+\def\Acrshort{\Glsxtrshort}
+\def\acrshort{\glsxtrshort}
+\def\Acrlong{\Glsxtrlong}
+\def\acrlong{\glsxtrlong}
+\def\Acrfull{\Glsxtrfull}
+\def\acrfull{\glsxtrfull}
+\def\Acrshortpl{\Glsxtrshortpl}
+\def\acrshortpl{\glsxtrshortpl}
+\def\Acrlongpl{\Glsxtrlongpl}
+\def\acrlongpl{\glsxtrlongpl}
+\def\Acrfullpl{\Glsxtrfullpl}
+\def\acrfullpl{\glsxtrfullpl}
+
+\newcommand{\newcustomabbreviation}[4][]{
+    \newglossaryentry{#2}{name={#3},short={#3},description={#4},type=\acronymtype,#1}
+}
+
+\setabbreviationstyle[wordacro]{long-short-sc}
+
+
+\newcommand{\nvidia}{NVIDIA\xspace}
+
+\newabbreviation{ccd}{CCD}{charge-coupled device}
+\newabbreviation{cpu}{CPU}{central processing unit}
+\newabbreviation{gpu}{GPU}{graphics processing unit}
+\newabbreviation{ad}{AD}{automatic differentiation}
+\newabbreviation{nn}{NN}{neural network}
+\newabbreviation{bnn}{BNN}{Bayesian neural network}
+\newabbreviation{bce}{BCE}{binary cross-entropy}
+\newabbreviation{nll}{NLL}{negative log-likelihood}
+
+\newabbreviation{nlp}{NLP}{natural-language processing}
+\newabbreviation{rnn}{RNN}{recurrent neural network}
+\newabbreviation{raenn}{RAENN}{recurrent autoencoder neural network}
+\newabbreviation{vae}{VAE}{variational autoencoder}
+\newabbreviation{llm}{LLM}{large language model}
+
+\newabbreviation{mlp}{MLP}{multi-layer perceptron}
+\newabbreviation{cnn}{CNN}{convolutional neural network}
+\newabbreviation{relu}{ReLU}{rectified linear unit}
+\newabbreviation[category=wordacro]{nnpop}{pop}{parity-odd power}
+
+
+\newabbreviation{iid}{i.i.d.\@}{independent and identically distributed}
+\newabbreviation{bhm}{BHM}{Bayesian hierarchical model}
+\newabbreviation{gp}{GP}{Gaussian process}
+\newabbreviation{kde}{KDE}{kernel density estimation}
+\newabbreviation{snr}{SNR}{signal-to-noise ratio}
+\newabbreviation{map}{MAP}{maximum \aposteriori}
+\newabbreviation{mle}{MLE}{maximum likelihood estimator}
+\newabbreviation{mse}{MSE}{mean squared error}
+\newabbreviation{pca}{PCA}{principal component analysis}
+\newabbreviation{cca}{CCA}{canonical correlation analysis}
+\newabbreviation{bic}{BIC}{Bayesian information criterion}
+
+\newabbreviation{ns}{NS}{nested sampling}
+\newabbreviation{mcmc}{MCMC}{Markov chain Monte Carlo}
+\newabbreviation{mh}{MH}{Metropolis--Hastings}
+\newabbreviation{lmc}{LMC}{Langevin Monte Carlo}
+\newabbreviation[category=wordacro]{mala}{mala}{Metropolis-adjusted Langevin algorithm}
+\newabbreviation{hmc}{HMC}{Hamiltonian Monte Carlo}
+\newabbreviation[category=wordacro]{nuts}{nuts}{no-u-turn sampler}
+\newabbreviation{vi}{VI}{variational inference}
+\newabbreviation{elbo}{ELBO}{evidence lower bound}
+\newabbreviation{pp}{PP}{probabilistic programming}
+
+\newabbreviation[category=wordacro]{moped}{moped}{{\scshape m}assively {\scshape o}ptimised {\scshape p}arameter {\scshape e}stimation and {\scshape d}ata compression}
+
+
+\newabbreviation{ml}{ML}{machine learning}
+\newabbreviation{sbi}{SBI}{simulation-based inference}
+\newabbreviation{lfi}{LFI}{likelihood-free inference}
+\newabbreviation{lfsbi}{LFSBI}{likelihood-free simulation-based inference}
+\newabbreviation{abc}{ABC}{approximate Bayesian computation}
+\newabbreviation{nje}{NJE}{neural joint estimation}
+\newabbreviation{nle}{NLE}{neural likelihood estimation}
+\newabbreviation{npe}{NPE}{neural posterior estimation}
+\newabbreviation{npse}{NPSE}{neural posterior score estimation}
+\newabbreviation{nre}{NRE}{neural ratio estimation}
+\newabbreviation{tmnre}{TMNRE}{truncated marginal neural ratio estimation}
+\newabbreviation{arnre}{ARNRE}{autoregressive neural ratio estimation}
+\newabbreviation{starnre}{STAR NRE}{set-based truncated autoregressive neural ratio estimation}
+
+
+\newabbreviation{mvn}{MVN}{multivariate normal}
+\newabbreviation{pmvn}{PMVN}{partial multivariate normal}
+\newabbreviation{nde}{NDE}{neural density estimation}
+\newabbreviation[category=wordacro]{gan}{gan}{generative adversarial network}
+\newabbreviation{mdn}{MDN}{mixture density network}
+\newabbreviation{nf}{NF}{normalising flow}
+\newabbreviation{iaf}{IAF}{inverse autoregressive flow}
+\newabbreviation{maf}{MAF}{masked autoregressive flow}
+\newabbreviation{ddpm}{DDPM}{de-noising diffusion probabilistic model}
+\newabbreviation{ddim}{DDIM}{de-noising diffusion implicit model}
+\newabbreviation{ddrm}{DDIM}{de-noising diffusion restoration model}

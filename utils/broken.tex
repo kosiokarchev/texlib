@@ -1,0 +1,21 @@
+% BROKEN qty's
+\newcommand\MTkillspecial[1]{% helper macro
+	\bgroup
+	\catcode`\&=9
+	\let\\\relax%
+	\scantokens{#1}%
+	\egroup
+}
+\newcommand{\opener}[2]{\mathopen{#1\vphantom{\MTkillspecial{#2}}\kern-\nulldelimiterspace\right.}}
+\newcommand{\closer}[2]{\mathclose{\left.\kern-\nulldelimiterspace\vphantom{\MTkillspecial{#1}}#2}}
+\newcommand{\breakinggroup}[3]{\opener{#1}{#2}#2\closer{#2}{#3}}
+
+\newcommand{\makeqty}[3]{
+	\DeclarePairedDelimiter#1#2#3
+	\reDeclarePairedDelimiterInnerWrapper#1{star}{\breakinggroup{##1}{##2}{##3}}
+}
+
+\newcommand{\broken}[3]{
+	\makeqty\tmpcmd#1#3
+	\tmpcmd*{#2}
+}

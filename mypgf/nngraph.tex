@@ -1,0 +1,183 @@
+\makeatletter
+\tikzset{
+	coordinate node/.style={inner sep=0pt, outer sep=0pt, minimum size=0pt}
+}
+\makeatother
+
+\newcommand{\nnkeys}[1]{\pgfkeys{/nngraph/.cd, #1}}
+\newcommand{\nnglobalkeys}[1]{\begingroup\ifnum\the\globaldefs>0\relax \else \globaldefs=1\fi \nnkeys{#1}\endgroup}
+\newcommand{\nnkeysvalueof}[1]{\pgfkeysvalueof{/nngraph/#1}}
+
+\colorlet{nngraphfadecolor}{white}
+\colorlet{nngraphneurondrawcolor}{black}
+\colorlet{nngraphneuronfillcolor}{white}
+\colorlet{nngraphconnectiondrawcolor}{black}
+
+\nnkeys{%
+	blackness/.initial={\pgfkeysnovalue},
+	draw color/.initial={\pgfkeysnovalue},
+	fill color/.initial={\pgfkeysnovalue},
+%	autoblackness/.style={
+%		draw={\nnkeysvalueof{draw color}!\nnkeysvalueof{blackness}!nngraphfadecolor},
+%		fill={\nnkeysvalueof{fill color}!\nnkeysvalueof{blackness}!nngraphfadecolor},
+%	},
+	layer/.style={
+		layer name/.initial={},
+		n batch/.initial={1},
+		n neurons/.initial={1},
+		r decay opacity/.initial={0},
+		yshift/.initial={1},
+		zshift/.initial={-1},
+		yindex/.initial={0},
+		zindex/.initial={0},
+		zopacity0/.initial={1},
+		zopacity/.initial={\pgfkeysnovalue},
+		blackness/.initial={\pgfkeysnovalue},
+		current neuron name/.initial={},
+	},
+	neuron/.style={
+		fill={nngraphneuronfillcolor!\nnkeysvalueof{blackness}!nngraphfadecolor},
+		draw={nngraphneurondrawcolor!\nnkeysvalueof{blackness}!nngraphfadecolor}
+	},
+	connection/.style={
+		draw={nngraphconnectiondrawcolor!\nnkeysvalueof{blackness}!nngraphfadecolor}
+	},
+	translation/.style={/nngraph/connection, dashed},
+}
+
+\newcommand{\iterateneurons}[3][\i]{
+	\pgfmathtruncatemacro{\neuronimax}{div(#2, 2)}
+	\ifthenelse{#2 > 1}{%
+		\foreach #1 in {\neuronimax, ..., 0.1} {#3[((mod(#2, 2) == 0) ? -0.5 : 0)]{#1} #3[((mod(#2, 2) == 0) ? 0.5 : 0)]{-#1}}%
+		\ifthenelse{\isodd{#2}}{#3{0}}{}%
+	}{#3{0}}
+}
+
+\newcommand{\nnasquare}[2]{%
+	++({-(#1)/2}, {-(#1)/2}) coordinate (#2_south west)
+	-- ++(#1, 0) coordinate (#2_south east)
+	-- coordinate (#2_out) ++(0, #1) coordinate (#2_north east)
+	-- ++({-(#1)}, 0) coordinate (#2_north west)
+	-- coordinate (#2_in) ++(0, {-(#1)})
+	node[fit={(#2_south west) (#2_south east) (#2_north east) (#2_north west)}, coordinate node] (#2) {}
+}
+
+\newcommand{\nnacircle}[2]{
+	circle[radius={(#1)/2}]
+	node (#2) {}
+	++ ({-(#1)/2}, 0) coordinate (#2_in)
+	++ (#1, 0) coordinate (#2_out)
+}
+
+\newcommand{\nnaneuron}{\nnasquare}
+
+\newcommand{\aneuronpath}[2][0]{
+	\nnkeys{%
+		blackness/.evaluated={\nnkeysvalueof{zopacity} * 100 * (1 - \nnkeysvalueof{r decay opacity} * abs(#2))},
+		current neuron name={\nnkeysvalueof{layer name} batch \nnkeysvalueof{zindex} neuron #2},
+	}
+	\path[/nngraph/neuron, name path={\nnkeysvalueof{current neuron name}}]
+	(0, {(#2 + #1) * (\nnkeysvalueof{yshift})})
+	\nnaneuron{1}{\nnkeysvalueof{current neuron name}};
+	\nnglobalkeys{%
+		current neurons/\nnkeysvalueof{current neuron name}/.cd,
+		blackness/.initial/.expanded={\nnkeysvalueof{blackness}}
+	}
+	\nnglobalkeys{%
+		current layers/\nnkeysvalueof{layer name}/.cd,
+		all neurons/.append/.expanded={\expandafter\ifblank\expandafter{\expanded{\nnkeysvalueof{current layers/\nnkeysvalueof{layer name}/all neurons}}}{}{,} \nnkeysvalueof{current neuron name}},
+		batch \nnkeysvalueof{zindex} neurons/.append/.expanded={\expandafter\ifblank\expandafter{\expanded{\nnkeysvalueof{current layers/\nnkeysvalueof{layer name}/batch \nnkeysvalueof{zindex} neurons}}}{}{,} \nnkeysvalueof{current neuron name}}
+	}
+}
+
+\newcommand{\alayer}[1][]{
+	\nnkeys{layer, #1}
+	\nnglobalkeys{%
+		current layers/\nnkeysvalueof{layer name}/.cd,
+		n batch/.initial/.expanded={\nnkeysvalueof{n batch}},
+		n neurons/.initial/.expanded={\nnkeysvalueof{n neurons}},
+		r decay opacity/.initial/.expanded={\nnkeysvalueof{r decay opacity}},
+		all neurons/.initial={}
+	}
+	
+	\pgfmathtruncatemacro{\nbatchi}{\nnkeysvalueof{n batch} - 1}
+	\foreach \zindex in {\nbatchi, ..., 0} {
+		\nnkeys{%
+			zindex={\zindex},
+			zopacity/.evaluated={\nnkeysvalueof{zopacity0} * (1 - \nnkeysvalueof{zindex} / \nnkeysvalueof{n batch})}
+		}
+		\nnglobalkeys{%
+			current layers/\nnkeysvalueof{layer name}/batch \nnkeysvalueof{zindex} neurons/.initial={},
+		}
+		\begin{scope}[shift={(0, 0, \zindex * (\nnkeysvalueof{zshift}))}, local bounding box/.expanded={\nnkeysvalueof{layer name} batch \nnkeysvalueof{zindex}}, local bounding box/.expanded={\nnkeysvalueof{layer name}}]
+			\iterateneurons{\nnkeysvalueof{n neurons}}{\aneuronpath}
+		\end{scope}
+	}
+}
+
+\newcommand{\translateneuron}[3][]{
+	\nnkeys{blackness/.evaluated={
+		100
+		* sqrt(
+			(\nnkeysvalueof{current neurons/#2/blackness}) / 100
+			* (\nnkeysvalueof{current neurons/#3/blackness}) / 100
+		)
+	}}
+	\draw[/nngraph/translation, #1] (#2_out) to (#3_in);
+}
+\newcommand{\translateaneuron}[2][]{\translateneuron{\nnkeysvalueof{l1n} #2}{\nnkeysvalueof{l2n} #2}}
+\newcommand{\translatelayer}[1][]{
+	\nnkeys{%
+		layer 1 name/.initial={}, layer 2 name/.initial={},
+		layer 1 batch/.initial={0}, layer 2 batch/.initial={0},
+		#1,
+		l1n/.initial={\nnkeysvalueof{layer 1 name} batch \nnkeysvalueof{layer 1 batch} neuron},
+		l2n/.initial={\nnkeysvalueof{layer 2 name} batch \nnkeysvalueof{layer 2 batch} neuron},
+	}
+	\iterateneurons{\nnkeysvalueof{current layers/\nnkeysvalueof{layer 1 name}/n neurons}}{\translateaneuron}
+}
+
+\newcommand{\connectneurons}[3][]{
+	\nnkeys{blackness/.evaluated={
+		100
+		* (\nnkeysvalueof{current neurons/#2/blackness}) / 100
+		* (\nnkeysvalueof{current neurons/#3/blackness}) / 100
+	}}
+	\draw[/nngraph/connection, #1] (#2_out) to (#3_in);
+}
+
+\newcommand{\connectalayer}[1]{
+	\ifthenelse{\maxj > 0}{
+		\foreach \j in {\maxj, ..., 0.1} {
+			\connectneurons{\nnkeysvalueof{l1n} #1}{\nnkeysvalueof{l2n} \j}
+			\connectneurons{\nnkeysvalueof{l1n} #1}{\nnkeysvalueof{l2n} -\j}
+		}
+	}{}
+	\ifthenelse{\isodd{\nnkeysvalueof{current layers/\nnkeysvalueof{layer 2 name}/n neurons}}}{\connectneurons{\nnkeysvalueof{l1n} #1}{\nnkeysvalueof{l2n} 0}}{}
+}
+
+\newcommand{\connectlayers}[1][]{
+	\nnkeys{%
+		layer 1 name/.initial={}, layer 2 name/.initial={},
+		layer 1 batch/.initial={0}, layer 2 batch/.initial={0},
+		#1,
+		l1n/.initial={\nnkeysvalueof{layer 1 name} batch \nnkeysvalueof{layer 1 batch} neuron},
+		l2n/.initial={\nnkeysvalueof{layer 2 name} batch \nnkeysvalueof{layer 2 batch} neuron},
+	}
+	\pgfmathtruncatemacro{\maxi}{\nnkeysvalueof{current layers/\nnkeysvalueof{layer 1 name}/n neurons} / 2}
+	\pgfmathtruncatemacro{\maxj}{\nnkeysvalueof{current layers/\nnkeysvalueof{layer 2 name}/n neurons} / 2}
+	
+	\ifthenelse{\maxi > 0}{
+		\foreach \i in {\maxi, ..., 0.1} {
+			\connectalayer{\i}
+			\connectalayer{-\i}
+		}
+	}{}
+	\ifthenelse{\isodd{\nnkeysvalueof{current layers/\nnkeysvalueof{layer 1 name}/n neurons}}}{\connectalayer{0}}{}
+}
+
+\newcommand{\connectlayersequence}[3][]{
+	\foreach \layerj [remember=\layerj as \layeri (initially #2)] in {#3} {
+		\connectlayers[layer 1 name={\layeri}, layer 2 name={\layerj}, #1]
+	}
+}

@@ -1,0 +1,186 @@
+\pgfkeys{
+	/tikz/the color/.initial={},
+	/tikz/color/.forward to=/tikz/the color,
+}
+
+% https://tex.stackexchange.com/questions/99315/specific-error-bars-in-pgfplots-possible
+\newcounter{marknumber}
+\pgfplotsset{
+    error bars/every nth mark/.style={
+        /pgfplots/execute at begin plot visualization={\setcounter{marknumber}{0}},
+		/pgfplots/error bars/draw error bar/.prefix code={
+			\pgfmathtruncatemacro\marknumbercheck{mod(floor(\themarknumber/2),#1)}
+			\ifnum\marknumbercheck=0
+			\else
+			\begin{scope}[opacity=0]
+				\fi
+			},
+			/pgfplots/error bars/draw error bar/.append code={
+				\ifnum\marknumbercheck=0
+				\else
+			\end{scope}
+			\fi
+			\stepcounter{marknumber}
+		}
+	},
+}
+
+% https://tex.stackexchange.com/a/26386/205294
+\makeatletter
+\tikzset{
+	use path for main/.code={%
+		\tikz@addmode{%
+			\expandafter\pgfsyssoftpath@setcurrentpath\csname tikz@intersect@path@name@#1\endcsname
+		}%
+	},
+	use path for actions/.code={%
+		\expandafter\def\expandafter\tikz@preactions\expandafter{\tikz@preactions\expandafter\let\expandafter\tikz@actions@path\csname tikz@intersect@path@name@#1\endcsname}%
+	},
+	use path/.style={%
+		use path for main=#1,
+		use path for actions=#1,
+	}
+}
+
+%https://tex.stackexchange.com/a/38500
+\def\calcLength(#1,#2)#3{%
+	\pgfpointdiff{\pgfpointanchor{#1}{center}}%
+	{\pgfpointanchor{#2}{center}}%
+	\pgf@xa=\pgf@x%
+	\pgf@ya=\pgf@y%
+	\FPeval\@temp@a{\pgfmath@tonumber{\pgf@xa}}%
+	\FPeval\@temp@b{\pgfmath@tonumber{\pgf@ya}}%
+	\FPeval\@temp@sum{(\@temp@a*\@temp@a+\@temp@b*\@temp@b)}%
+	\FProot{\FPMathLen}{\@temp@sum}{2}%
+	\FPround\FPMathLen\FPMathLen5\relax
+	\global\expandafter\edef\csname #3\endcsname{\FPMathLen}
+}
+
+\makeatother
+
+\tikzmath{%
+	function randn(\x) {
+		return \x * sin(360*rnd)*sqrt(-2*ln(rnd));
+	};
+	function gaussian(\x) {
+		return exp(- ((\x)^2) / 2);
+	};
+}
+
+\newif\ifcolorbarishorizontal
+\pgfplotsset{
+    log ticks with fixed point style/.initial={fixed relative, precision=3},
+    log xticks with fixed point/.default/.forward to={/pgfplots/log ticks with fixed point style},
+	log xticks with fixed point/.style={
+		xticklabel={
+			\pgfkeys{/pgf/fpu=true}
+			\pgfmathparse{exp(\tick)}%
+			\pgfmathprintnumber[#1]{\pgfmathresult}
+			\pgfkeys{/pgf/fpu=false}
+		}
+	},
+    log yticks with fixed point/.default/.forward to={/pgfplots/log ticks with fixed point style},
+	log yticks with fixed point/.style={
+		yticklabel={
+			\pgfkeys{/pgf/fpu=true}
+			\pgfmathparse{exp(\tick)}%
+			\pgfmathprintnumber[#1]{\pgfmathresult}
+			\pgfkeys{/pgf/fpu=false}
+		}
+	},
+    inner aligned xticklabels top/.style={
+        xticklabel style={
+            anchor={\ifnum\ticknum=0 south west\else\ifnum\ticknum=#1 south east\else south\fi\fi},
+            inner xsep=0pt
+        }},
+	inner aligned xticklabels/.style={
+		xticklabel style={
+			anchor={\ifnum\ticknum=0 north west\else\ifnum\ticknum=#1 north east\else north\fi\fi},
+			inner xsep=0pt
+		}},
+	inner aligned yticklabels/.style={
+		yticklabel style={
+			anchor={\ifnum\ticknum=0 south east\else\ifnum\ticknum=#1 north east\else east\fi\fi},
+			inner ysep=0pt
+		}},
+    inner aligned yticklabels/.style={
+        yticklabel style={
+        anchor={\ifnum\ticknum=0 south west\else\ifnum\ticknum=#1 north west\else west\fi\fi},
+        inner ysep=0pt
+    }},
+    % TIGHT LAYOUT
+	tight layout/.code={
+		\pgfmathparse{#1-1}\edef\res{\pgfmathresult}
+		\pgfplotsset{
+			scale only axis,
+			width/.evaluated={1/#1*\linewidth - \res/#1*\pgfkeysvalueof{/pgfplots/group/horizontal sep}},
+		}
+	},
+	same axis lims/.style 2 args={
+		xmin={#1}, xmax={#2},
+		ymin={#1}, ymax={#2},
+	},
+    % HISTOGRAM
+	histogram/.style={
+		hist/data filter/.code={\pgfmathparse{and(##1 > \pgfkeysvalueof{/pgfplots/hist/data min}, ##1 < \pgfkeysvalueof{/pgfplots/hist/data max}) ? ##1 : inf}}
+	},
+	% VARIOUS
+	extent/.code={
+		\pgfplotsset{xmin={-#1}, xmax={#1}, ymin={-#1}, ymax={#1}}
+	},
+	colorbar is horizontal/.is if=colorbarishorizontal,
+	colorbar label/.code={
+		\ifcolorbarishorizontal
+			\pgfplotsset{colorbar style={xlabel=#1}}
+		\else
+			\pgfplotsset{colorbar style={ylabel=#1}}
+		\fi
+	},
+	plot graphics/!src/.code={
+		\pgfplotsset{
+			plot graphics/lowlevel draw/.code 2 args={\includegraphics[\pgfkeysvalueof{/pgfplots/plot graphics/includegraphics},width=##1,height=##2] {#1}}
+		}
+	},
+	matrix colormesh/.style = {
+		matrix plot*, point meta=explicit, line join=miter
+	},
+	/tikz/credible region/.style={/tikz/draw/.expanded={\pgfkeysvalueof{/tikz/the color}!50!black}, fill},
+	/tikz/1 sigma region/.style={credible region, thin, fill opacity=0.95},
+	/tikz/2 sigma region/.style={credible region, semithick, fill opacity=0.6},
+	ellipses* legend/.style 2 args={
+		/pgfplots/legend image code/.code={
+			\begin{scope}[shift={(#1,0)}]
+				\path[##1, 2 sigma region] (0,0)
+				circle[x radius=#1, y radius=#2];
+				\path[##1, 1 sigma region] (0,0)
+				circle[x radius={#1/2}, y radius={#2/2}];
+			\end{scope}
+		}
+	},
+	ellipses legend/.style={ellipses* legend={0.3cm}{0.1cm}},
+}
+
+% Thanks, egreg! https://tex.stackexchange.com/a/603677/205294
+\ExplSyntaxOn
+\NewDocumentCommand{\addplotnamedtable}{oO{}m}{\IfNoValueTF{#1}{
+	\use:e { \exp_not:n { \addplot table~[#2] } { \exp_not:c { #3 } } }
+}{
+	\use:e { \exp_not:n { \addplot [#1]~table~[#2] } { \exp_not:c { #3 } } }
+}}
+\ExplSyntaxOff
+
+\NewDocumentCommand{\axhline}{O{} m O{0} O{1} O{0}}{
+	\draw[/pgfplots/every axis plot, #1] ({{rel axis cs:#3,0}} |- {{axis cs:#5,#2}}) -- ({{rel axis cs:#4,0}} |- {{axis cs:#5,#2}})
+}
+\NewDocumentCommand{\axvline}{O{} m O{0} O{1} O{0}}{
+	\draw[/pgfplots/every axis plot, #1] ({{rel axis cs:0,#3}} -| {{axis cs:#2,#5}}) -- ({{rel axis cs:0,#4}} -| {{axis cs:#2,#5}})
+}
+\newcommand{\adddiagonallinex}[1][]{\draw[/pgfplots/every axis plot, #1] (\pgfkeysvalueof{/pgfplots/xmin}, \pgfkeysvalueof{/pgfplots/xmin}) -- (\pgfkeysvalueof{/pgfplots/xmax}, \pgfkeysvalueof{/pgfplots/xmax});}
+\newcommand{\adddiagonalline}{\adddiagonallinex}
+
+\newcommand{\pgfplotsforeach}[4][]{\foreach #2 [#1] in #3 {\edef\temp{#4}\temp}}
+\newcommand{\pgfplotsforeachcommand}[3]{\foreach #1 in #2 {\edef\temp{\noexpand#3{#1}}\temp}}
+
+
+\newcommand{\drawnode}[2][]{\draw[#1] (#2.south west) rectangle (#2.north east);}
+\NewDocumentCommand{\labelPoint}{O{} r() m}{\tkzDrawPoint[\globalblackcolor](#2)\tkzLabelPoint[\globalblackcolor, #1](#2){#3}}

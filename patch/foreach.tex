@@ -1,0 +1,27 @@
+\makeatletter
+\def\tikz@lib@fit@scan{%
+	\pgfutil@ifnextchar\pgf@stop{\pgfutil@gobble}{%
+		\pgfutil@ifnextchar\foreach{\tikz@lib@fit@scan@handle@foreach}{%
+			\tikz@scan@one@point\tikz@lib@fit@scan@handle}}}
+\def\tikz@lib@fit@scan@handle@foreach\foreach#1in#2#3{%
+	\foreach #1 in {#2}
+	{\tikz@scan@one@point\tikz@lib@fit@scan@handle@foreach@#3}
+	\tikz@lib@fit@scan}
+\def\tikz@lib@fit@scan@handle@foreach@#1{%
+	\iftikz@shapeborder
+	\tikz@lib@fit@adjust{%
+		\pgfpointanchor{\tikz@shapeborder@name}{west}}%
+	\tikz@lib@fit@adjust{%
+		\pgfpointanchor{\tikz@shapeborder@name}{east}}%
+	\tikz@lib@fit@adjust{%
+		\pgfpointanchor{\tikz@shapeborder@name}{north}}%
+	\tikz@lib@fit@adjust{%
+		\pgfpointanchor{\tikz@shapeborder@name}{south}}%
+	\else
+	\tikz@lib@fit@adjust{#1}%
+	\fi
+	\global\pgf@xa=\pgf@xa
+	\global\pgf@ya=\pgf@ya
+	\global\pgf@xb=\pgf@xb
+	\global\pgf@yb=\pgf@yb}
+\makeatletter

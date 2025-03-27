@@ -1,0 +1,76 @@
+% needs to be at the top... I don't get it: etextools -> xcolor -> siunitx -> pgfplots disables mark transparency
+\usepackage[svgnames]{xcolor}
+\usepackage{pgfplots}
+\usepackage{tikz}
+
+% programming
+\usepackage{etoolbox}
+\usepackage{etextools}
+\usepackage{suffix}
+\usepackage{xparse}
+\usepackage{environ}
+\usepackage{xspace}
+\usepackage{iftex}
+
+% fonts and text formatting
+\usepackage[tbtags, intlimits, sumlimits, namelimits]{amsmath}
+\usepackage{amssymb}
+\usepackage{dsfont}
+\usepackage{bm}
+\usepackage[normalem]{ulem}
+\usepackage{fancyvrb}
+\usepackage[style=american]{csquotes}
+\MakeOuterQuote{"}
+
+
+% maths formatting
+\usepackage[allowspaces]{mathtools}
+
+\undef{\interval}
+\usepackage{interval}
+\intervalconfig{soft open fences, separator symbol=;}
+
+\usepackage{cancel}
+\usepackage{esvect}
+\usepackage{physics}
+
+
+% document formatting
+\makeatletter
+%\@ifclassloaded{memoir}{}{
+	\usepackage[stable, flushmargin, bottom]{footmisc}
+%}
+\makeatother
+\usepackage{pbox}
+\usepackage{makecell, multicol, multirow}
+\usepackage{booktabs}
+\usepackage[subrefformat=parens]{subcaption}
+\usepackage{appendix}
+\AtBeginEnvironment{appendices}{\crefalias{section}{appendix}\crefalias{subsection}{appendix}}
+
+
+
+% referencing
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+% has to be before siunitx?! but after amsmath
+\usepackage{cleveref}
+\newcommand{\creflastconjunction}{, and~}
+%\crefname{equation}{}{}
+\crefname{appendix}{appendix}{appendices}
+\crefname{subsection}{subsection}{subsections}
+
+
+\usepackage[numberlinked=true]{footnotebackref}
+
+% This needs to be at the end
+\ifx\usetxfonts\undefined\else
+\usepackage{newtxtext,newtxmath}
+\defaultfontfeatures{}
+\fi
+
+% siunitx[=v3] after newtxtext, but only for lua and if we load etextools, like wtf
+\usepackage{siunitx}
+\sisetup{unit-mode=text, separate-uncertainty, angle-symbol-over-decimal, retain-unity-mantissa=false}
+
+\usepackage[shortcuts]{extdash}

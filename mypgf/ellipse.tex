@@ -1,0 +1,101 @@
+\usepackage{luacode}
+
+%https://tex.stackexchange.com/questions/95470/parallel-loop-python-like-zip-in-tikz
+\makeatletter
+\protected\def\zip{%
+	\begingroup
+	\@ifstar{\def\cnta{1}\@zip}
+	{\def\cnta{0}\@zip}%
+}
+\def\@zip#1#2#3#4{%
+	\def\tempa##1##2{%
+		\edef##2{%
+			\ifnum\cnta=\@ne\else\expandafter\@firstoftwo\fi
+			\unexpanded\expandafter{##1}%
+		}%
+	}%
+	\tempa{#2}\tempb\tempa{#3}\tempa
+	\def\cnta{0}\def#4{}%
+	\foreach \x in \tempb{%
+		\xdef\cnta{\the\numexpr\cnta+1}%
+		\gdef\cntb{0}%
+		\foreach \y in \tempa{%
+			\xdef\cntb{\the\numexpr\cntb+1}%
+			\ifnum\cntb=\cnta\relax
+			\xdef#4{#4\ifx#4\empty\else,\fi\x#1\y}%
+			\breakforeach
+			\fi
+		}%
+	}%
+	\endgroup
+}
+\makeatother
+
+
+% ELLIPSE
+% -------
+
+\begin{luacode*}
+	function sign(a)
+		return (a > 0 and 1) or (a == 0 and 0) or -1
+	end
+
+	function ow(w, h, theta, t)
+		return theta == 0 and w or w == h and w*math.sqrt(2*t^2 + 2*math.sqrt(t^4 - 2*t^2 + 1) + 2)/2 or  math.sqrt(h^2*t^2*math.cos(theta)^2/2 + h^2*math.sin(theta)^2/2 + t^2*w^2*math.sin(theta)^2/2 + w^2*math.cos(theta)^2/2 + math.sqrt(-4*h^2*t^2*w^2 + (h^2*t^2*math.cos(theta)^2 + h^2*math.sin(theta)^2 + t^2*w^2*math.sin(theta)^2 + w^2*math.cos(theta)^2)^2)/2)
+	end
+	function oh(w, h, theta, t)
+		return theta == 0 and h or w == h and w*math.sqrt(2*t^2 - 2*math.sqrt(t^4 - 2*t^2 + 1) + 2)/(2*t) or math.sqrt(h^2*t^2*math.cos(theta)^2/2 + h^2*math.sin(theta)^2/2 + t^2*w^2*math.sin(theta)^2/2 + w^2*math.cos(theta)^2/2 - math.sqrt(-4*h^2*t^2*w^2 + (h^2*t^2*math.cos(theta)^2 + h^2*math.sin(theta)^2 + t^2*w^2*math.sin(theta)^2 + w^2*math.cos(theta)^2)^2)/2)/t
+	end
+	function oa(w, h, theta, t)
+		return theta == 0 and 0 or w == h and 0 or math.atan2(sign(theta)/math.sqrt(4*t^2*math.abs((h^2 - w^2)*math.sin(theta)*math.cos(theta)/(h^2*t^2*math.cos(theta)^2 - h^2*math.sin(theta)^2 + t^2*w^2*math.sin(theta)^2 - w^2*math.cos(theta)^2 + math.sqrt(h^4*t^4*math.cos(theta)^4 - h^4*t^2*(math.cos(4*theta) - 1)/4 + h^4*math.sin(theta)^4 - h^2*t^4*w^2*(math.cos(4*theta) - 1)/4 + 2*h^2*t^2*w^2*math.sin(theta)^4 + 2*h^2*t^2*w^2*math.cos(theta)^4 - 4*h^2*t^2*w^2 - h^2*w^2*(math.cos(4*theta) - 1)/4 + t^4*w^4*math.sin(theta)^4 - t^2*w^4*(math.cos(4*theta) - 1)/4 + w^4*math.cos(theta)^4)))^2 + 1), 1/math.sqrt(4*t^2*math.abs((h^2 - w^2)*math.sin(theta)*math.cos(theta)/(-h^2*t^2*math.cos(theta)^2 + h^2*math.sin(theta)^2 - t^2*w^2*math.sin(theta)^2 + w^2*math.cos(theta)^2 + math.sqrt(h^4*t^4*math.cos(theta)^4 - h^4*t^2*(math.cos(4*theta) - 1)/4 + h^4*math.sin(theta)^4 - h^2*t^4*w^2*(math.cos(4*theta) - 1)/4 + 2*h^2*t^2*w^2*math.sin(theta)^4 + 2*h^2*t^2*w^2*math.cos(theta)^4 - 4*h^2*t^2*w^2 - h^2*w^2*(math.cos(4*theta) - 1)/4 + t^4*w^4*math.sin(theta)^4 - t^2*w^4*(math.cos(4*theta) - 1)/4 + w^4*math.cos(theta)^4)))^2 + 1))
+	end
+
+	function owm(a, b, c, t)
+		return math.sqrt((a + b*t^2 - math.sqrt((a-b*t^2)^2 + 4*c^2*t^2))/2)
+	end
+	function ohm(a, b, c, t)
+		return math.sqrt((a + b*t^2 + math.sqrt((a-b*t^2)^2 + 4*c^2*t^2))/2) / t
+	end
+	function oam(a, b, c, t)
+		return c == 0 and 0 or math.atan2(
+			1,
+			(a - b*t^2 - math.sqrt((a-b*t^2)^2 + 4*c^2*t^2))/(2*c*t)
+		)
+	end
+\end{luacode*}
+
+\newcommand{\plotoneellipse}[5][]{
+	\path[#1] (#2) circle[x radius={#3}, y radius={#4}, rotate={#5}];
+}
+
+%\newcommand{\getdxdy}[1]{\pgfmathsetmacro{#1}{(\pgfkeysvalueof{/pgfplots/xmax} - \pgfkeysvalueof{/pgfplots/xmin}) / (\pgfkeysvalueof{/pgfplots/ymax} - \pgfkeysvalueof{/pgfplots/ymin})}}
+
+\newcommand{\getdxdy}[1]{\pgfmathsetmacro{#1}{(\pgfkeysvalueof{/pgfplots/height} / \pgfkeysvalueof{/pgfplots/width}) * (\pgfkeysvalueof{/pgfplots/xmax} - \pgfkeysvalueof{/pgfplots/xmin}) / (\pgfkeysvalueof{/pgfplots/ymax} - \pgfkeysvalueof{/pgfplots/ymin})}}
+
+
+\newcommand{\doplotellipse}[8]{
+	\getdxdy{\t}
+	\def\w{\directlua{tex.print(#6(#3, #4, #5, \t))}}
+	\def\h{\directlua{tex.print(#7(#3, #4, #5, \t))}}
+	\def\a{\directlua{tex.print(#8(#3, #4, #5, \t) * 180 / math.pi)}}
+
+	\expandafter\pgfplotsforeach\expandafter{\loopvars}{\zipped}{
+		\noexpand\plotoneellipse[#1, \nargs]{#2}{\ns * \w}{\ns * \h}{\a}
+	}
+}
+
+\NewDocumentCommand{\plotellipseabc}{O{} r() m m m O{1} o}{
+	\IfNoValueTF{#7}
+	{\def\zipped{#6} \def\loopvars{\ns} \def\nargs{}}
+	{\zip{/}{#6}{#7}\zipped \def\loopvars{\ns/\nargs}}
+
+	\doplotellipse{#1}{#2}{#3}{#4}{#5}{owm}{ohm}{oam}
+}
+
+\NewDocumentCommand{\plotellipse}{O{} r() m m m O{1} o}{
+	\IfNoValueTF{#7}
+	{\def\zipped{#6} \def\loopvars{\ns} \def\nargs{}}
+	{\zip{/}{#6}{#7}\zipped \def\loopvars{\ns/\nargs}}
+
+	\doplotellipse{#1}{#2}{#3}{#4}{#5 * math.pi / 180}{ow}{oh}{oa}
+}

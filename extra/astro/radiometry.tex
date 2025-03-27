@@ -1,0 +1,41 @@
+\newabbreviation{mjd}{MJD}{modified Julian day}
+
+\DeclareSIUnit{\ADU}{ADU}
+\DeclareSIUnit{\photoe}{\ensuremath{\mathrm{e}^{-}}}
+\newabbreviation{adu}{ADU}{analog-to-digital unit}
+
+\newmathcommand{\restlabel}{\text{r}}
+\newmathcommand{\obslabel}{\text{o}}
+\newmathcommand{\framing}[2]{#2_{#1}}
+\newcommand{\restframe}{\framing{\restlabel}}
+\newcommand{\obsframe}{\framing{\obslabel}}
+
+\shortcut{\phase}{t}
+\shortcut{\restphase}{\restframe{\phase}}
+\shortcut{\obsphase}{\obsframe{\phase}}
+\shortcut{\wave}{\lambda}
+\shortcut{\restwave}{\restframe{\wave}}
+\shortcut{\obswave}{\obsframe{\wave}}
+
+\shortcut{\radiantflux}{L}
+\shortcut{\spectralflux}{\Phi}
+\shortcut{\fluxdensity}{E}
+\shortcut{\spectralfluxdensity}{F}
+\shortcut{\photonratedensity}{R}
+
+\makeatletter
+\newcommand\@passband[1]{{\itshape #1}}
+\newcommand{\passband}[1]{\ifmmode\text{\@passband{#1}}\else\@passband{#1}\fi}
+\makeatother
+\shortcut{\band}{\passband{b}}
+\shortcut{\transmission}{T}
+\shortcut{\ZP}{\textrm{ZP}}
+\shortcut{\gain}{\textrm{gain}}
+\shortcut{\datarate}{\expval{d}}
+\newcommand{\dataratesnobs}{\snobsindex{\datarate}}
+
+\shortcut{\srcrate}{\datarate_{\textrm{src}}}
+\shortcut{\bgrate}{\datarate_{\dosmash{\textrm{bg}}\vphantom{\textrm{src}}}}
+
+\shortcut{\fluxcal}{\mathtt{FLUXCAL}}
+\shortcut{\fluxcalerr}{\mathtt{FLUXCALERR}}

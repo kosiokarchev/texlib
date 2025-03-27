@@ -1,0 +1,46 @@
+\tikzset{
+	/cntrs/do mark/.style={mark=at position #1 with {
+		\node[
+			transform shape,
+			inner sep=0.3em, outer sep=0pt
+		] (cntrlbl) {\num{\pgfkeysvalueof{/cntrs/current contour label}}};
+		\stepcounter{n}
+		\path[spath/save global={cntrlbl \then}]
+			let \p1=($(cntrlbl.east) - (cntrlbl)$), \p2=($(cntrlbl.north) - (cntrlbl)$)
+			in
+			(cntrlbl) circle [x radius=\x1, y radius=\y2];
+	}},
+	/pgfplots/axis with contours/.style={
+		execute at begin axis={
+			\newcounter{n}
+			\setcounter{n}{0}
+			\path[spath/save=bb] (\pgfkeysvalueof{/pgfplots/xmin},\pgfkeysvalueof{/pgfplots/ymin}) rectangle (\pgfkeysvalueof{/pgfplots/xmax},\pgfkeysvalueof{/pgfplots/ymax});
+		}
+	},
+	cntr/.style={},
+	cntr'/.style={cntr=#1, /pgf/decoration/reverse path}
+}
+
+\newcommand{\plotcontours}[1]{
+	\def\splitme ##1/##2/##3/##4{
+		\path[
+			##2, overlay,
+			/cntrs/current contour label/.initial={##3},
+			decoration={markings, /cntrs/do mark/.list={##4}}
+		] decorate {\getdata{##1}};
+	}
+	\pgfplotsinvokeforeach{#1}{\splitme ##1}
+	
+	\begin{scope}[even odd rule]
+		\begin{pgfinterruptboundingbox}
+			\pgfplotsinvokeforeach{1,...,20}{
+				\clip[spath/use={cntrlbl ##1}, spath/use={bb}];
+			}
+		\end{pgfinterruptboundingbox}
+		
+		\def\splitme ##1/##2/##3/##4{
+			\draw[##2] \getdata{##1};
+		}
+		\pgfplotsinvokeforeach{#1}{\splitme ##1}
+	\end{scope}
+}

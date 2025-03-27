@@ -1,0 +1,16 @@
+\makeatletter
+\AtEndPreamble{
+	% This empirically works...
+	\setlength\textwidth{\SFB@measure}
+}
+\AfterEndPreamble{
+	\label{firstpage}
+	\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+
+	\maketitle
+}
+\AtEndDocument{
+	\bsp
+	\label{lastpage}
+}
+\makeatother

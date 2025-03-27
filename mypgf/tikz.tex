@@ -1,0 +1,86 @@
+\usepackage{graphbox}
+
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=newest, filter discard warning=false}
+\usepgfplotslibrary{colormaps,colorbrewer,groupplots,fillbetween,patchplots}
+
+\usepackage{currfile}
+\usetikzlibrary{arrows.meta, backgrounds, calc, colorbrewer, decorations, decorations.markings, external, fadings, fit, intersections, math, patterns, plotmarks, positioning, shapes, spath3}
+\usetikzlibrary{graphs, graphs.standard, graphdrawing}
+\usegdlibrary{layered,trees,force}
+% \usepackage{tkz-euclide}
+
+
+\def\tikzauxdir{build }
+\tikzset{
+	external/system call={%
+		lualatex %
+		\tikzexternalcheckshellescape %
+		-halt-on-error %
+		-interaction=batchmode %
+		-aux-directory=\tikzauxdir %
+		-jobname "\image" %
+		"\texsource"%
+	},
+	/pgf/images/external info,
+	%	external includegraphics/.style={/pgf/images/include external/.code={\includegraphics[width=\pgfexternalwidth,height=\pgfexternalheight]{##1}}}
+}
+
+\pgfkeys{
+	/tikz/text=black, /pgfplots/axis line style={black},
+	/tikz/truth star/.style={star, star point ratio=2.618, inner sep=0pt, minimum size=0.8em}
+}
+
+\pgfplotsset{
+	every axis/.append style={
+		axis on top,
+		scaled ticks=false,
+%		typeset ticklabels with strut,
+		title style={font=\footnotesize},
+		label style={font=\footnotesize},
+		tick label style={font=\footnotesize},
+		tick style={thin, black}, tickwidth=5pt,
+		tick pos=left, tick align=outside,
+	},
+	every axis plot/.append style={
+		ultra thick, line join=round, line cap=butt,
+		domain={\pgfkeysvalueof{/pgfplots/xmin}:\pgfkeysvalueof{/pgfplots/xmax}},
+	},
+	every axis legend/.append style={
+		font=\footnotesize, cells={anchor=west}, fill=none,
+	},
+	filled legend/.style={legend style={fill=white, fill opacity=0.9}},
+	colorbar base/.style={
+		axis equal image=false, tickwidth=3pt,
+		xlabel style={at={(ticklabel cs:0.5)}, inner sep=4pt, anchor=near ticklabel, text depth=0pt},
+		ticklabel pos=right, tick pos=right,
+	},
+	colorbar top/.style={
+		colorbar horizontal,
+		colorbar style={
+			colorbar base, height=0.5em,
+			at={(parent axis.north west)}, anchor=south west,
+		},
+		colorbar shift/.style={yshift=0.1cm},
+		colorbar is horizontal=true,
+	},
+	colorbar bottom/.style={
+		colorbar horizontal,
+		colorbar style={
+			colorbar base, height=0.5em,
+			at={(parent axis.south west)}, anchor=north west,
+			xtick pos=bottom, xticklabel pos=bottom,
+		},
+		colorbar shift/.style={yshift=-0.1cm},
+		colorbar is horizontal=true,
+	},
+	colorbar right/.append style={
+		colorbar style={colorbar base, width=0.5em, at={(parent axis.north east)}},
+		colorbar shift/.style={xshift=0.1cm},
+		colorbar is horizontal=false,
+	},
+	colorbar left/.append style={
+		colorbar style={ytick pos=left},
+		colorbar is horizontal=false
+	}
+}

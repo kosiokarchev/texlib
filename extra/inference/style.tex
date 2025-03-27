@@ -1,0 +1,27 @@
+\pgfplotsset{
+	PP plot/.style={
+		no markers, legend pos=north west, legend style={draw=none},
+		xmin=0, xmax=1, ymin=0, ymax=1, enlargelimits=0.05,
+		xlabel={nominal credibility}, ylabel={empirical coverage},
+		xticklabel={\pgfmathparse{\tick*100}\SI[round-mode=places,round-precision=0]{\pgfmathresult}{\percent}},
+		yticklabel={\pgfmathparse{\tick*100}\SI[round-mode=places,round-precision=0]{\pgfmathresult}{\percent}},
+		background shade/.style={
+			forget plot, surf, shader=interp, colormap name=midtraffic, point meta=explicit,
+			opacity=0.3
+		},
+		diag/.style={
+			forget plot, Greys-H, ultra thin, dashed,
+			every node/.append style={anchor=base, sloped, pos=0.75},
+			undercovering node/.style={yshift=-1.2em, node contents={undercovering}},
+			conservative node/.style={yshift=0.8em, node contents={conservative}},
+		},
+		execute at begin axis={
+%			\addplot[background shade, mesh/cols=2, mesh/rows=2] coordinates {
+%				(0, 0) [0]  (1, 0) [1]
+%				(0, 1) [-1]  (1, 1) [0]
+%			};
+			\addplot[diag] coordinates {(0, 0) (1, 1)} node [undercovering node] {} node [conservative node] {};
+		}
+	},
+	Bayesian PP plot/.style={PP plot, ylabel={Bayesian empirical coverage},}
+}

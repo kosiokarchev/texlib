@@ -1,0 +1,19 @@
+\colorlet{graphdrawcolor}{black}
+\colorlet{graphfillcolor}{graphdrawcolor!20}
+\tikzset{
+	unfilled/.style={fill=none},
+	filled/.style={fill=graphfillcolor},
+	graph edge/.style={shorten >=1.5pt},
+    simple graphnode/.style={minimum size=1.8em, draw=graphdrawcolor},
+	graphnode/.style={simple graphnode, >graph edge, <graph edge},
+	input/.style={graphnode, unfilled, draw=none, minimum size=0pt, inner sep=2pt},
+	param/.style={graphnode, filled},
+	calc/.style={graphnode, unfilled, circle},
+	dist/.style={graphnode, unfilled, densely dash dot, >shorten >=0pt},
+	guide edge/.style={graph edge, densely dotted},
+	guide*/.style={draw=graphdrawcolor, densely dash dot},
+	guide/.style={dist, <guide edge},
+	output/.style={calc, filled},
+	sum/.style={"+"},
+ 	>={Stealth}
+}

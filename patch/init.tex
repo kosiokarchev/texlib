@@ -1,0 +1,11 @@
+\input{foreach}
+\input{pcaption}
+\input{xspace}
+
+
+\newcommand{\symfootnotetext}[2][]{%
+\let\oldthefootnote=\thefootnote%
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+\footnotetext[#1]{#2}%
+\let\thefootnote\oldthefootnote%
+}
