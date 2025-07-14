@@ -1,3 +1,5 @@
+\newoperator{\altprob}{\tilde{p}}
+
 \shortcut{\aparams}{\variable{\psi}}
 \shortcut{\iparams}{\variable{\theta}}
 \shortcut{\nparams}{\variable{\nu}}
@@ -77,9 +79,9 @@
 \NewDocumentCommand{\estpost}{O{\iparams} G{\data}}{\ensuremath{\estprob(#1 \given #2)}\xspace}
 \NewDocumentCommand{\estlike}{O{\iparams} G{\data}}{\ensuremath{\estprob(#2 \given #1)}\xspace}
 
-\newcustomabbreviation[first={Kullback--Leibler (KL) divergence}]{kl}{KL divergence}{Kullback--Leibler divergence}
+\newcustomabbreviation[first={Kullback\Endash Leibler (KL) divergence}]{kl}{KL divergence}{Kullback\Endash Leibler divergence}
 \newcommand{\KL}[3][\,\Vert\,]{\ensuremath{\opbraces{\operatorname{KL}}[#2 #1 #3]}\xspace}
-\newcustomabbreviation[first={Jensen--Shannon (JS) divergence}]{js}{JS divergence}{Jensen--Shannon divergence}
+\newcustomabbreviation[first={Jensen\Endash Shannon (JS) divergence}]{js}{JS divergence}{Jensen\Endash Shannon divergence}
 \newmathcommand{\JS}[2]{\opbraces{\operatorname{JS}}[#1,#2]}
 \newmathcommand{\ELBO}[2]{\ELBO*[#1 \,\Vert\, #2]}
 \WithSuffix\newcommand\ELBO*{\opbraces{\operatorname{ELBO}}}
@@ -106,11 +108,16 @@
 \shortcut{\nnsummary}{\nnvar{S}}
 \newcommand{\nnlsummary}{\nnsummary_{\iglparams}}
 
+% Truncation
+\shortcut{\trunc}{T}
+\newcommand{\truncprob}[1][\tdata]{\altprob[\trunc(#1)]}
+\NewDocumentCommand{\truncprior}{O{\iparams} G{\tdata}}{\ensuremath{\truncprob[#2](#1)}\xspace}
+
 % QQ
 
 \newabbreviation{pdf}{PDF}{probability density function}
 \newabbreviation{cdf}{CDF}{cumulative distribution function}
-\newcustomabbreviation[first={probability--probability (P--P) plot}]{ppplot}{P--P plot}{probability--probability plot}
+\newcustomabbreviation[first={probability\Endash probability (P\Endash P) plot}]{ppplot}{P\Endash P plot}{probability\Endash probability plot}
 
 \newcommand{\bcumulative}{\cumulative[\mathrm{B}]}
 \newcommand{\fcumulative}{\cumulative[\mathrm{f}]}

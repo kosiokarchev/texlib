@@ -44,10 +44,13 @@
 \shortcut{\trippresid}{\epsilon}
 \newcommand{\trippresidsn}{\snindex{\trippresid}}
 
-\shortcut{\Msn}{\snindex{M}}
-\shortcut{\mobs}{\widehat{m}}
+\shortcut{\absmag}{M}
+\shortcut{\appmag}{m}
+
+\newcommand{\Msn}{\snindex{\absmag}}
+\shortcut{\mobs}{\widehat{\appmag}}
 \shortcut{\mobssn}{\snindex{\dosmash{\mobs}\vphantom{m}}}
-\shortcut{\msn}{\snindex{m}}
+\newcommand{\msn}{\snindex{\appmag}}
 \newcommand{\zsn}{\snindex{\z}}
 \shortcut{\zobs}{\hat{\z}}
 \newcommand{\zobssn}{\snindex{\zobs}}
@@ -85,11 +88,25 @@
     \newcommand{\saltcsn}{\snindex{\saltc}}
     \shortcut{\saltcobs}{\hat{\saltc}}
     \newcommand{\saltcobssn}{\snindex{\saltcobs}}
-\shortcut{\saltcint}{c_{\textrm{int}}}
-    \newcommand{\saltcintsn}{\snindex{\saltcint}}
 \shortcut{\saltalpha}{\alpha}
 \shortcut{\saltalphac}{\alpha_{\saltc}}
 \shortcut{\saltbeta}{\beta}
+
+\newcommand{\snintlabel}{\ensuremath{\mathrm{int}}\xspace}
+\newcommand{\snextlabel}{\ensuremath{\mathrm{ext}}\xspace}
+\newcommand{\snint}[2][\snintlabel]{#2_{#1}}
+\newcommand{\Mint}{\snint{\absmag}}
+    \newcommand{\Mintsn}{\snindex{\Mint}}
+    \newcommand{\Mext}{\snint[\snextlabel]{\absmag}}
+    \newcommand{\Mextsn}{\snindex{\Mext}}
+\newcommand{\saltxint}{\snint{\saltgenx}}
+    \newcommand{\saltxintsn}{\snindex{\saltxint}}
+    \newcommand{\saltxext}{\snint[\snextlabel]{\saltgenx}}
+    \newcommand{\saltxextsn}{\snindex{\saltxext}}
+\newcommand{\saltcint}{\snint{\saltc}}
+    \newcommand{\saltcintsn}{\snindex{\saltcint}}
+    \newcommand{\saltcext}{\snint[\snextlabel]{\saltc}}
+    \newcommand{\saltcextsn}{\snindex{\saltcext}}
 
 % BAHAMAS
 \newcommand{\bhmpriorsaltalpha}{\ensuremath{\Uniform(\num{0}, \num{1})}}
@@ -168,7 +185,7 @@
 \newcommand{\Edust}[2]{\ensuremath{E_{\passband{#1}-\passband{#2}}}}
 \newcommand{\Adust}[1]{\ensuremath{A_{\passband{#1}}}}
 \shortcut{\Av}{A_{\passband{V}}}
-\newcommand{\Avsn}{\snindex{\Av}}
+    \newcommand{\Avsn}{\snindex{\Av}}
 \shortcut{\bsntau}{\tau}
 \newmathcommand{\priorAv}{\Exponential(\flatfrac{1}{\tau})}
 
@@ -201,11 +218,12 @@
 
 \newcommand{\hostindexlabel}{\ensuremath{h}\xspace}
 \newcommand{\hostindex}[2][\hostindexlabel]{#2^{#1}}
-\newcommand{\popindexlabel}{\ensuremath{p}\xspace}
-\newcommand{\popindex}[2][\popindexlabel]{#2^{#1}}
+\newcommand{\popindexlabel}{\ensuremath{i}\xspace}
+\newcommand{\popindex}[2][\popindexlabel]{#2_{#1}}
+\newcommand{\hostpopindexlabel}{\ensuremath{\hostindexlabel,\popindexlabel}\xspace}
+\newcommand{\hostpopindex}[2][\hostpopindexlabel]{#2^{#1}}
 
 \newcommand{\datagal}{\hostindex{\data}}
-\newcommand{\datapop}{\popindex{\data}}
 
 \newcommand{\zgal}{\hostindex{\z}}
 \newcommand{\zcgal}{\hostindex{\zc}}
@@ -217,13 +235,32 @@
 \shortcut{\hparamsobs}{\hat{\hparams}}
     \newcommand{\hparamsobssn}{\snindex{\hparamsobs}}
     \newcommand{\hparamsobsgal}{\hostindex{\hparamsobs}}
-\shortcut{\Mhost}{M_{*}}
-    \newcommand{\Mhostsn}{\snindex{\Mhost}}
-    \newcommand{\Mhostgal}{\hostindex{\Mhost}}
-\shortcut{\Mstep}{\Delta\M}
+\shortcut{\Mstar}{M_{*}}
+    \newcommand{\Mstarsn}{\snindex{\Mstar}}
+    \newcommand{\Mstargal}{\hostindex{\Mstar}}
+\shortcut{\logMstar}{\mathcal{M}}
+    \newcommand{\logMstarsn}{\snindex{\logMstar}}
+    \newcommand{\logMstargal}{\hostindex{\logMstar}}
+\shortcut{\Zstar}{Z_{*}}
+    \newcommand{\Zstarsn}{\snindex{\Zstar}}
+    \newcommand{\Zstargal}{\hostindex{\Zstar}}
+\newmathcommand{\logZstarring}[1]{\lg\flatfrac{#1}{\si{\Zsun}}}
+\newmathcommand{\logZstar}{\logZstarring{\Zstar}}
+    \newmathcommand{\logZstargal}{\logZstarring{\Zstargal}}
+    \newmathcommand{\logZstarsn}{\logZstarring{\Zstarsn}}
+\newcommand{\tstar}{\baseextensive{t}_{*}}
+    \newcommand{\tstarsn}{\snindex{\tstar}}
 
-\newcommand{\Msplit}{\Mhost^{\mathrm{split}}}
+\newcommand{\Msplit}{\Mstar^{\mathrm{split}}}
 \shortcut{\Msplitindicator}{\varcomp{\trippcovar_{\smash{\Mhost}}}}
+\shortcut{\Mstep}{\Delta\absmag}
+\newcommand{\Msteploc}{\Mstar^{\smash{\mathrm{step}}\vphantom{\mathrm{t}}}}
+
+\shortcut{\gammaMZ}{\gamma_{\Zstar}}
+\shortcut{\gammaMt}{\gamma_{\tstar}}
+
+\newcommand{\deltaM}{\bsndeltaM}
+\newcommand{\deltaMsn}{\bsndeltaMsn}
 
 % NN
 \newoperator[\nncomp]{\SNEmbed}{SNEmbed}

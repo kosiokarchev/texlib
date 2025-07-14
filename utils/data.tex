@@ -12,8 +12,9 @@
 }
 \newcommand{\getparamlo}[1]{\getdata{extents/#1/lo}}
 \newcommand{\getparamhi}[1]{\getdata{extents/#1/hi}}
-\newcommand{\getparamzoomlo}[2]{\getdata{zoom/#1/#2/lo}}
-\newcommand{\getparamzoomhi}[2]{\getdata{zoom/#1/#2/hi}}
+\newcommand{\getparamzoomlo}[2]{\ifdata{zoom/#1/#2/lo}{\getdata{zoom/#1/#2/lo}}{\getparamlo{#2}}}
+\newcommand{\getparamzoomhi}[2]{\ifdata{zoom/#1/#2/hi}{\getdata{zoom/#1/#2/hi}}{\getparamhi{#2}}}
+\newcommand{\ifzoom}[4]{\ifdata{zoom/#1/#2/lo}{#3}{#4}}
 
 \newcommand{\defineparam}[5]{
 	\setparamlabel{#1}{#2}
@@ -36,8 +37,8 @@
     },
 }
 
-\newcommand{\plotparamtruth}[2][]{\ifdata{truths/#2}{\axvline[truth, #1]{\getparamtruth{#2}};}{}}
+\newcommand{\plotparamtruth}[2][]{\ifdata{truths/#2}{\axvline[truth line, #1]{\getparamtruth{#2}};}{}}
 \newcommand{\plottwoparamtruth}[3][]{
-	\ifdata{truths/#2}{\axvline[truth, #1]{\getparamtruth{#2}};}{}
-	\ifdata{truths/#3}{\axhline[truth, #1]{\getparamtruth{#3}};}{}
+	\ifdata{truths/#2}{\axvline[truth line, #1]{\getparamtruth{#2}};}{}
+	\ifdata{truths/#3}{\axhline[truth line, #1]{\getparamtruth{#3}};}{}
 }

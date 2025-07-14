@@ -64,9 +64,15 @@
 
 \newcommand{\nnacircle}[2]{
 	circle[radius={(#1)/2}]
-	node (#2) {}
+	node[circle, minimum size={(#1)/2*1cm}, inner sep=0pt] (#2) {}
 	++ ({-(#1)/2}, 0) coordinate (#2_in)
 	++ (#1, 0) coordinate (#2_out)
+}
+
+\newcommand{\nnaphantom}[2]{
+    coordinate (#2)
+    coordinate (#2_in)
+    coordinate (#2_out)
 }
 
 \newcommand{\nnaneuron}{\nnasquare}
@@ -99,7 +105,7 @@
 		r decay opacity/.initial/.expanded={\nnkeysvalueof{r decay opacity}},
 		all neurons/.initial={}
 	}
-	
+
 	\pgfmathtruncatemacro{\nbatchi}{\nnkeysvalueof{n batch} - 1}
 	\foreach \zindex in {\nbatchi, ..., 0} {
 		\nnkeys{%
@@ -115,6 +121,12 @@
 	}
 }
 
+\newcommand{\nngraphout}{_out}
+\newcommand{\nngraphin}{_in}
+
+\newcommand{\translateneuronimpl}[3][]{
+   	\draw[/nngraph/translation, #1] (#2\nngraphout) to (#3\nngraphin);
+}
 \newcommand{\translateneuron}[3][]{
 	\nnkeys{blackness/.evaluated={
 		100
@@ -123,7 +135,7 @@
 			* (\nnkeysvalueof{current neurons/#3/blackness}) / 100
 		)
 	}}
-	\draw[/nngraph/translation, #1] (#2_out) to (#3_in);
+    \translateneuronimpl[#1]{#2}{#3}
 }
 \newcommand{\translateaneuron}[2][]{\translateneuron{\nnkeysvalueof{l1n} #2}{\nnkeysvalueof{l2n} #2}}
 \newcommand{\translatelayer}[1][]{
@@ -143,7 +155,7 @@
 		* (\nnkeysvalueof{current neurons/#2/blackness}) / 100
 		* (\nnkeysvalueof{current neurons/#3/blackness}) / 100
 	}}
-	\draw[/nngraph/connection, #1] (#2_out) to (#3_in);
+	\draw[/nngraph/connection, #1] (#2\nngraphout) to (#3\nngraphin);
 }
 
 \newcommand{\connectalayer}[1]{
@@ -166,7 +178,7 @@
 	}
 	\pgfmathtruncatemacro{\maxi}{\nnkeysvalueof{current layers/\nnkeysvalueof{layer 1 name}/n neurons} / 2}
 	\pgfmathtruncatemacro{\maxj}{\nnkeysvalueof{current layers/\nnkeysvalueof{layer 2 name}/n neurons} / 2}
-	
+
 	\ifthenelse{\maxi > 0}{
 		\foreach \i in {\maxi, ..., 0.1} {
 			\connectalayer{\i}
