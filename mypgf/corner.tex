@@ -1,7 +1,7 @@
 \pgfplotsset{
 	corner/.style={
-		group/x descriptions at = edge bottom,
-		group/y descriptions at = edge left,
+		group/x descriptions at=edge bottom,
+		group/y descriptions at=edge left,
 		group/horizontal sep=0.1cm, group/vertical sep=0.1cm,
 		height={\pgfkeysvalueof{/pgfplots/width}},
 		domain={\pgfkeysvalueof{/pgfplots/xmin}:\pgfkeysvalueof{/pgfplots/xmax}},
@@ -9,10 +9,10 @@
 		tickwidth=2pt,
 		tick label style={
 			rotate=45, anchor=east, font=\scriptsize,
-			/pgf/number format/.cd, fixed, zerofill, precision=4
+			/pgf/number format/fixed, /pgf/number format/zerofill
 		},
-		xticklabel={\minimumprecision{3}{\tick}},
-		yticklabel={\minimumprecision{3}{\tick}},
+%		xticklabel={\minimumprecision{3}{\tick}},
+%		yticklabel={\minimumprecision{3}{\tick}},
 		label style={at={(ticklabel* cs:0.5,3em)}, anchor=base, inner sep=0pt,},
 		ylabel style={at={(ticklabel* cs:0.5,2.5em)}},
 	},

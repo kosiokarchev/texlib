@@ -57,6 +57,7 @@
 \newcommand{\zcsn}{\snindex{\zc}}
 \shortcut{\zcobs}{\widehat{\zc}}
 \newcommand{\zcobssn}{\snindex{\zcobs}}
+\shortcut{\zpecobs}{\widehat{\zpec}}
 \shortcut{\vpecobs}{\widehat{\vpec}}
 \newcommand{\distmodsn}{\snindex{\distmod}}
 \shortcut{\distmodobs}{\hat{\distmod}}
@@ -69,6 +70,11 @@
 \newcommand{\varres}{\sigmares^2}
 \shortcut{\sigmaz}{\sigma_{\z}}
 \newcommand{\varz}{\sigmaz^2}
+\shortcut{\sigmazc}{\sigma_{\zc}}
+\newcommand{\varzc}{\sigmazc^2}
+\shortcut{\sigmadistmod}{\sigma_{\distmod}}
+\newcommand{\vardistmod}{\sigmadistmod^2}
+\shortcut{\covdistmod}{\hat{\varmatrix{C}}_{\distmod}}
 
 % SALT
 \newcommand{\saltf}{\spectralflux}
@@ -183,6 +189,8 @@
 \newmathcommand{\domainRv}{\interval[open right]{\num{1.2}}{\infty}}
 
 \newcommand{\Edust}[2]{\ensuremath{E_{\passband{#1}-\passband{#2}}}}
+\newcommand{\EBV}{\Edust{B}{V}}
+    \newmathcommand{\EBVsn}{\snindex{\EBV}}
 \newcommand{\Adust}[1]{\ensuremath{A_{\passband{#1}}}}
 \shortcut{\Av}{A_{\passband{V}}}
     \newcommand{\Avsn}{\snindex{\Av}}
@@ -238,13 +246,16 @@
 \shortcut{\Mstar}{M_{*}}
     \newcommand{\Mstarsn}{\snindex{\Mstar}}
     \newcommand{\Mstargal}{\hostindex{\Mstar}}
+    \shortcut{\Mstarobs}{\hat{M}_{*}}
+    \newcommand{\Mstarobssn}{\snindex{\Mstarobs}}
+
 \shortcut{\logMstar}{\mathcal{M}}
     \newcommand{\logMstarsn}{\snindex{\logMstar}}
     \newcommand{\logMstargal}{\hostindex{\logMstar}}
 \shortcut{\Zstar}{Z_{*}}
     \newcommand{\Zstarsn}{\snindex{\Zstar}}
     \newcommand{\Zstargal}{\hostindex{\Zstar}}
-\newmathcommand{\logZstarring}[1]{\lg\flatfrac{#1}{\si{\Zsun}}}
+\newmathcommand{\logZstarring}[1]{\lg\flatfrac{#1}{\si[unit-mode=math]{\Zsun}}}
 \newmathcommand{\logZstar}{\logZstarring{\Zstar}}
     \newmathcommand{\logZstargal}{\logZstarring{\Zstargal}}
     \newmathcommand{\logZstarsn}{\logZstarring{\Zstarsn}}

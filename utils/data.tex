@@ -24,10 +24,10 @@
 
 
 \pgfplotsset{
-	param axis extents/.style={xmin={\getparamlo{#1}}, xmax={\getparamhi{#1}}},
+	param axis extents/.style={xmin/.evaluated={\getparamlo{#1}}, xmax/.evaluated={\getparamhi{#1}}},
 	param axis labels/.style={xlabel={\getparamlabel{#1}}},
 	param axis/.style={param axis extents=#1, param axis labels=#1},
-	2 param axis extents/.style 2 args={param axis extents=#1, ymin={\getparamlo{#2}}, ymax={\getparamhi{#2}}},
+	2 param axis extents/.style 2 args={param axis extents=#1, ymin/.evaluated={\getparamlo{#2}}, ymax/.evaluated={\getparamhi{#2}}},
 	2 param axis labels/.style 2 args={xlabel={\getparamlabel{#1}}, ylabel={\getparamlabel{#2}}},
 	2 param axis/.style 2 args={2 param axis extents={#1}{#2}, 2 param axis labels={#1}{#2}},
     zoom axis/.style 2 args={xmin={\getparamzoomlo{#1}{#2}}, xmax={\getparamzoomhi{#1}{#2}}},

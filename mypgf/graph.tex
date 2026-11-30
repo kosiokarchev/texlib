@@ -1,8 +1,12 @@
 \usetikzlibrary{bending}
 \colorlet{graphdrawcolor}{black}
 \colorlet{graphfillcolor}{graphdrawcolor!20}
+
+\ifLuaTeX
+\tikzset{subgraph text none}
+\fi
+
 \tikzset{
-    subgraph text none,
 	unfilled/.style={fill=none},
 	filled/.style={fill=graphfillcolor},
 	graph edge/.style={shorten >=1.5pt},

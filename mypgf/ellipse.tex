@@ -1,4 +1,4 @@
-\usepackage{luacode}
+\ifLuaTeX\usepackage{luacode}\fi
 
 %https://tex.stackexchange.com/questions/95470/parallel-loop-python-like-zip-in-tikz
 \makeatletter
@@ -34,7 +34,7 @@
 
 % ELLIPSE
 % -------
-
+\ifLuaTeX
 \begin{luacode*}
 	function sign(a)
 		return (a > 0 and 1) or (a == 0 and 0) or -1
@@ -63,12 +63,11 @@
 		)
 	end
 \end{luacode*}
+\fi
 
 \newcommand{\plotoneellipse}[5][]{
 	\path[#1] (#2) circle[x radius={#3}, y radius={#4}, rotate={#5}];
 }
-
-%\newcommand{\getdxdy}[1]{\pgfmathsetmacro{#1}{(\pgfkeysvalueof{/pgfplots/xmax} - \pgfkeysvalueof{/pgfplots/xmin}) / (\pgfkeysvalueof{/pgfplots/ymax} - \pgfkeysvalueof{/pgfplots/ymin})}}
 
 \newcommand{\getdxdy}[1]{\pgfmathsetmacro{#1}{(\pgfkeysvalueof{/pgfplots/height} / \pgfkeysvalueof{/pgfplots/width}) * (\pgfkeysvalueof{/pgfplots/xmax} - \pgfkeysvalueof{/pgfplots/xmin}) / (\pgfkeysvalueof{/pgfplots/ymax} - \pgfkeysvalueof{/pgfplots/ymin})}}
 

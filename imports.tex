@@ -42,7 +42,10 @@
 %}
 \makeatother
 \usepackage{pbox}
-\usepackage{makecell, multicol, multirow}
+\usepackage{makecell,multirow}
+\makeatletter
+\@ifclassloaded{aastex701}{}{\@ifclassloaded{revtex4-2}{}{\usepackage{multicol}}}
+\makeatother
 \usepackage{booktabs}
 \usepackage[subrefformat=parens]{subcaption}
 \usepackage{appendix}
@@ -60,8 +63,9 @@
 \crefname{appendix}{appendix}{appendices}
 \crefname{subsection}{subsection}{subsections}
 
-
+\makeatletter\@ifclassloaded{aastex701}{}{
 \usepackage[numberlinked=true]{footnotebackref}
+}\makeatother
 
 % This needs to be at the end
 \ifx\usetxfonts\undefined\else
@@ -71,6 +75,6 @@
 
 % siunitx[=v3] after newtxtext, but only for lua and if we load etextools, like wtf
 \usepackage{siunitx}
-\sisetup{unit-mode=text, separate-uncertainty, angle-symbol-over-decimal, retain-unity-mantissa=false}
+\sisetup{unit-mode=text, separate-uncertainty, angle-symbol-over-decimal, retain-unity-mantissa=false, retain-explicit-plus}
 
 \usepackage[shortcuts]{extdash}

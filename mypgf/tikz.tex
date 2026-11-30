@@ -6,8 +6,11 @@
 
 \usepackage{currfile}
 \usetikzlibrary{arrows.meta, backgrounds, calc, colorbrewer, decorations, decorations.markings, external, fadings, fit, intersections, math, patterns, plotmarks, positioning, shapes, spath3}
-\usetikzlibrary{graphs, graphs.standard, graphdrawing}
+\usetikzlibrary{graphs, graphs.standard}
+\ifLuaTeX
+\usetikzlibrary{graphdrawing}
 \usegdlibrary{layered,trees,force}
+\fi
 % \usepackage{tkz-euclide}
 
 

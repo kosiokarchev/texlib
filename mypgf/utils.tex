@@ -143,8 +143,8 @@
 		matrix plot*, point meta=explicit, line join=miter
 	},
 	/tikz/credible region/.style={/tikz/draw/.expanded={\pgfkeysvalueof{/tikz/the color}!50!black}, fill},
-	/tikz/1 sigma region/.style={credible region, thin, fill opacity=0.95},
-	/tikz/2 sigma region/.style={credible region, semithick, fill opacity=0.6},
+	/tikz/1 sigma region/.style={thin, fill opacity=0.95, credible region},
+	/tikz/2 sigma region/.style={semithick, fill opacity=0.6, credible region},
 	ellipses* legend/.style 2 args={
 		/pgfplots/legend image code/.code={
 			\begin{scope}[shift={(#1,0)}]
